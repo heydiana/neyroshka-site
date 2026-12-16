@@ -1770,7 +1770,8 @@ main{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABogAAAO
 /* единый вид подписей над заголовками секций */
 .uni-head .case-kicker,
 .section-head > div > .tc.dim,
-#process > .shell > .tc.dim{
+#process > .shell > .tc.dim,
+.series-intro .case-kicker{
   display:grid;
   grid-template-columns:1fr auto 1fr;
   align-items:center;
@@ -1783,12 +1784,13 @@ main{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABogAAAO
   margin-bottom:var(--sp-2);
 }
 .uni-head .case-kicker::before,.uni-head .case-kicker::after,
+.series-intro .case-kicker::before,.series-intro .case-kicker::after,
 .section-head > div > .tc.dim::before,.section-head > div > .tc.dim::after,
 #process > .shell > .tc.dim::before,#process > .shell > .tc.dim::after{
   content:"";height:1px;background:var(--line);
 }
-.uni-head{justify-items:stretch;text-align:center}
-.uni-head h2.tt,.uni-head p{justify-self:center}
+.uni-head,.series-intro{justify-items:stretch;text-align:center}
+.uni-head h2.tt,.uni-head p,.series-intro h3.tt,.series-intro p{justify-self:center}
 
 /* увеличение фото по клику */
 .img-open{cursor:zoom-in}
@@ -2073,27 +2075,33 @@ main{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABogAAAO
 .vm-time.vm-dur{color:var(--dim);text-align:right}
 
 .vm-bar{
-  position:relative;flex:1;height:16px;cursor:pointer;
+  position:relative;flex:1;height:22px;cursor:pointer;
   display:flex;align-items:center;
+  touch-action:none;user-select:none;
 }
 .vm-bar::before{
   content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
-  height:2px;background:rgba(242,245,249,.18);border-radius:2px;
+  height:3px;background:rgba(242,245,249,.22);border-radius:3px;
+  transition:height .15s var(--ease);
 }
 .vm-buf{
   position:absolute;left:0;top:50%;transform:translateY(-50%);
-  height:2px;width:0;background:rgba(242,245,249,.3);border-radius:2px;
+  height:3px;width:0;background:rgba(242,245,249,.34);border-radius:3px;
+  pointer-events:none;
 }
 .vm-fill{
   position:absolute;left:0;top:50%;transform:translateY(-50%);
-  height:2px;width:0;background:var(--red);border-radius:2px;
+  height:3px;width:0;background:var(--red);border-radius:3px;
+  pointer-events:none;
 }
 .vm-fill i{
-  position:absolute;right:-5px;top:50%;transform:translateY(-50%);
-  width:10px;height:10px;border-radius:50%;background:var(--red);
-  opacity:0;transition:opacity .2s var(--ease);
+  position:absolute;right:-6px;top:50%;transform:translateY(-50%);
+  width:12px;height:12px;border-radius:50%;background:var(--red);
+  box-shadow:0 0 0 2px rgba(255,255,255,.85);
+  opacity:.85;transition:opacity .2s var(--ease),transform .15s var(--ease);
 }
-.vm-bar:hover .vm-fill i{opacity:1}
+.vm-bar:hover .vm-fill i,.vm-bar.is-dragging .vm-fill i{opacity:1;transform:translateY(-50%) scale(1.18)}
+.vm-bar:hover::before,.vm-bar:hover .vm-buf,.vm-bar:hover .vm-fill{height:4px}
 
 .vm-vol{width:70px;flex:none}
 .vm-vol input{
@@ -2168,12 +2176,15 @@ main{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABogAAAO
 .series-card .pd-kicker{font-size:9.5px;letter-spacing:.14em}
 .series-card .pd-link{padding:7px 13px;font-size:9.5px}
 
-/* реализм: три одинаковые карточки 4:5 в ряд */
+/* реализм: крупная сетка 2×2 как в анимации */
 #realism .uc-grid{
-  grid-template-columns:repeat(3,minmax(0,290px));
+  grid-template-columns:repeat(2,minmax(0,480px));
+  max-width:990px;
+  margin-left:auto;
+  margin-right:auto;
   justify-content:center;
-  align-items:start;
-  gap:clamp(14px,1.5vw,20px);
+  align-items:stretch;
+  gap:clamp(18px,2vw,24px);
 }
 #realism .pd-card,
 #realism .pd-card.is-wide,
@@ -2181,13 +2192,103 @@ main{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABogAAAO
   grid-column:auto;
   justify-self:auto;
   width:100%;
-  aspect-ratio:4/5;
+  aspect-ratio:16/9;
 }
+#realism .pd-card.is-tall > img,
+#realism .pd-card.is-tall > .pd-hover-video{object-position:center 22%}
 #realism .pd-card > img{object-fit:cover;object-position:center}
-#realism .pd-title{font-size:clamp(19px,1.7vw,23px)}
-#realism .pd-note{font-size:12.5px}
-@media(max-width:1000px){ #realism .uc-grid{grid-template-columns:repeat(2,minmax(0,300px))} }
-@media(max-width:660px){ #realism .uc-grid{grid-template-columns:minmax(0,320px)} }
+#realism .pd-title{font-size:clamp(22px,2.1vw,30px)}
+#realism .pd-note{font-size:13.5px}
+@media(max-width:860px){ #realism .uc-grid{grid-template-columns:minmax(0,480px)} }
+@media(max-width:660px){ #realism .uc-grid{grid-template-columns:minmax(0,340px)} }
+
+/* кампания нижнего белья и GTA-кейс — стриминг-стиль (широкий ролик + лента кадров) */
+.lingerie-hero,.gta-hero{
+  max-width:860px;
+  margin:0 auto var(--sp-5);
+}
+.lingerie-hero .pd-card.is-wide,.gta-hero .pd-card.is-wide{
+  grid-column:auto;
+  width:100%;
+  aspect-ratio:16/9;
+}
+.strip-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  max-width:860px;
+  margin:0 auto 14px;
+}
+.strip-label{
+  font-family:"Anonymous Pro",monospace;
+  font-size:10.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--dim);
+}
+.strip-nav{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.strip-btn{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid rgba(242,245,249,.24);
+  background:rgba(12,15,22,.6);
+  color:var(--paper);
+  display:grid;
+  place-items:center;
+  font-size:17px;
+  line-height:1;
+  cursor:pointer;
+  transition:background .25s var(--ease),border-color .25s var(--ease);
+}
+.strip-btn:hover{
+  background:var(--red);
+  border-color:var(--red);
+}
+.lingerie-carousel,.gta-carousel,.shallow-carousel{
+  display:flex;
+  gap:14px;
+  max-width:860px;
+  margin:0 auto;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  padding-bottom:6px;
+}
+.lingerie-carousel::-webkit-scrollbar,.gta-carousel::-webkit-scrollbar,.shallow-carousel::-webkit-scrollbar{display:none}
+.lingerie-carousel .pd-card,#realism .gta-carousel .pd-card,#lipsync .shallow-carousel .pd-card{
+  flex:0 0 185px;
+  aspect-ratio:3/4;
+  border-radius:14px;
+  scroll-snap-align:start;
+  cursor:pointer;
+}
+@media(max-width:660px){
+  .lingerie-hero .pd-card.is-wide,.gta-hero .pd-card.is-wide{aspect-ratio:16/10}
+  .lingerie-carousel .pd-card,#realism .gta-carousel .pd-card,#lipsync .shallow-carousel .pd-card{flex:0 0 148px}
+}
+
+/* липсинг */
+#lipsync .uc-grid{
+  grid-template-columns:repeat(auto-fit,minmax(240px,280px));
+  max-width:990px;
+  margin-left:auto;
+  margin-right:auto;
+  justify-content:center;
+  gap:clamp(18px,2vw,24px);
+}
+#lipsync .pd-card{
+  width:100%;
+  aspect-ratio:5/7;
+}
+#lipsync .pd-title{font-size:clamp(20px,1.9vw,26px)}
+#lipsync .pd-note{font-size:13px}
 
 /* карточка-серия */
 .series-badge{
@@ -2358,6 +2459,484 @@ body.mnav-lock{overflow:hidden}
 .mnav .mnav-tg:hover{background:#F0443A!important;border-color:#F0443A!important}
 .hdr-tg,.apply-btn{border-radius:999px}
 .tier-btn{border-radius:999px}
+
+/* ===== Гибридная сетка портфолио, фильтры и hover-тизеры ===== */
+.product-duo{
+  display:grid;
+  grid-template-columns:minmax(0,300px) minmax(0,560px);
+  gap:clamp(18px,2vw,28px);
+  justify-content:center;
+  align-items:stretch;
+  max-width:920px;
+  margin:0 auto var(--sp-6);
+}
+.product-duo .pd-card{
+  height:100%;
+  min-height:360px;
+}
+.product-duo .pd-card.is-wide{
+  grid-column:auto;
+  aspect-ratio:auto;
+  min-height:360px;
+}
+.uc-grid.series-grid{
+  grid-template-columns:repeat(4,minmax(0,225px));
+  max-width:980px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.uc-grid.anim-films{
+  grid-template-columns:repeat(3,minmax(0,320px));
+  max-width:1020px;
+  justify-content:center;
+  margin-left:auto;
+  margin-right:auto;
+}
+.uc-grid.anim-films .pd-card.is-wide{
+  grid-column:auto;
+  aspect-ratio:4/3;
+  min-height:255px;
+}
+.uc-grid.anim-films .pd-copy{
+  gap:6px;
+  padding:0 18px 18px;
+}
+.uc-grid.anim-films .pd-title{
+  font-size:clamp(20px,1.8vw,24px);
+}
+.uc-grid.anim-films .pd-note{
+  font-size:12.5px;
+  line-height:1.45;
+}
+.uc-grid.anim-films .pd-link{
+  margin-top:4px;
+  padding:7px 14px;
+}
+@media(max-width:960px){
+  .uc-grid.series-grid{grid-template-columns:repeat(2,minmax(0,250px))}
+  .uc-grid.anim-films{grid-template-columns:minmax(0,480px)}
+}
+@media(max-width:860px){
+  .uc-grid.anim-films{grid-template-columns:minmax(0,480px)}
+  .product-duo{grid-template-columns:minmax(0,340px)}
+  .product-duo .pd-card,.product-duo .pd-card.is-wide{min-height:0}
+  .product-duo .pd-card.is-wide{aspect-ratio:16/10}
+}
+
+.pf-filters{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:0 auto clamp(14px,1.8vw,22px);
+  padding:0;
+}
+#works [data-vgroup="ads"] > .cinema-case:first-child{
+  border-top:0;
+  padding-top:0;
+}
+#works [data-vgroup="ads"] .case-sep{
+  margin-top:6px;
+  margin-bottom:clamp(16px,2vw,24px);
+}
+.pf-btn{
+  appearance:none;
+  border:1px solid rgba(242,245,249,.22);
+  border-radius:999px;
+  background:rgba(12,15,22,.55);
+  backdrop-filter:blur(8px);
+  color:rgba(242,245,249,.78);
+  padding:10px 18px;
+  font-family:"Anonymous Pro",monospace;
+  font-size:10.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .2s var(--ease);
+}
+.pf-btn:hover{
+  border-color:rgba(242,245,249,.55);
+  color:var(--paper);
+  transform:translateY(-1px);
+}
+.pf-btn.is-active{
+  background:var(--red);
+  border-color:var(--red);
+  color:var(--paper);
+}
+header nav{gap:8px!important}
+header nav a:not(.hdr-tg){
+  border:1px solid rgba(242,245,249,.22);
+  border-radius:999px;
+  background:rgba(12,15,22,.55);
+  backdrop-filter:blur(8px);
+  color:rgba(242,245,249,.82);
+  padding:8px 15px;
+  font-size:10px;
+  letter-spacing:.15em;
+  line-height:1;
+  transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .2s var(--ease);
+}
+header nav a:not(.hdr-tg):hover{
+  border-color:rgba(242,245,249,.55);
+  background:rgba(242,245,249,.08);
+  color:var(--paper);
+  transform:translateY(-1px);
+}
+
+[data-vgroup].is-hidden-group{display:none!important}
+
+.uc-grid.pf-vertical-grid{
+  grid-template-columns:repeat(auto-fit,minmax(220px,260px));
+  max-width:1120px;
+  justify-content:center;
+}
+.uc-grid.pf-vertical-grid[hidden]{display:none!important}
+.uc-grid.pf-vertical-grid .pd-card{
+  aspect-ratio:5/7!important;
+  width:100%!important;
+}
+
+.pd-card .pd-hover-video{
+  position:absolute;inset:0;z-index:1;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s var(--ease);
+}
+.pd-card.is-previewing .pd-hover-video{opacity:1}
+
+/* ===== Улучшенные модальные окна (видео и фото) ===== */
+.video-modal,#imgModal{z-index:9999!important}
+.video-modal-backdrop,.img-modal-backdrop{
+  background:rgba(3,5,8,.92)!important;
+  backdrop-filter:blur(18px)!important;
+}
+.video-modal-dialog,.img-modal-dialog{
+  border:1px solid rgba(242,245,249,.14);
+  background:rgba(10,13,20,.96);
+  box-shadow:0 36px 100px rgba(0,0,0,.78);
+  border-radius:20px;
+}
+.video-modal-head,.img-modal-head{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+  max-width:calc(100% - 76px);
+  margin:14px 0 12px 18px;
+  padding:8px 16px;
+  border-radius:12px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(242,245,249,.08);
+  user-select:text;
+}
+.video-modal-head h3,.img-modal-head h3{
+  display:block;
+  font-size:clamp(17px,1.6vw,23px);
+  margin:0;
+  padding:0;
+  background:none;
+  border:0;
+  border-radius:0;
+}
+.video-modal-close,#imgModalClose{
+  top:12px;right:14px;
+  width:36px;height:36px;
+}
+.img-modal-dialog{
+  width:fit-content;
+  min-width:min(320px,92vw);
+  max-width:min(92vw,1120px);
+}
+.img-modal-stage{
+  height:auto;
+  max-height:min(78vh,760px);
+  background:transparent;
+  padding:0 14px 14px;
+  border-radius:0 0 20px 20px;
+}
+#imgModal img{
+  width:auto;
+  height:auto;
+  max-width:min(88vw,1060px);
+  max-height:min(74vh,720px);
+  border-radius:12px;
+  box-shadow:0 16px 48px rgba(0,0,0,.55);
+}
+#imgCount{
+  bottom:24px;
+  background:rgba(8,10,15,.72);
+  backdrop-filter:blur(10px);
+}
+.vm-bigplay{
+  width:60px;height:60px;
+  background:rgba(8,10,15,.45);
+  backdrop-filter:blur(10px);
+  border-color:rgba(242,245,249,.4);
+}
+.video-modal.is-vertical .video-modal-dialog{
+  width:min(420px,92vw);
+}
+.video-modal.is-vertical .video-modal-player{
+  aspect-ratio:9/16;
+  max-height:min(76vh,720px);
+}
+
+/* ===== Сериал «Встреча» — карточки серий в стиле стриминга ===== */
+.ep-wrap{
+  max-width:990px;
+  margin:clamp(28px,3.2vw,44px) auto 0;
+}
+[data-vgroup="anim"] .series-intro,#realism .series-intro{
+  max-width:990px;
+  margin-top:clamp(36px,4vw,56px);
+  padding-top:clamp(32px,3.6vw,48px);
+  border-top:1px solid var(--line);
+}
+.ep-wrap .strip-head{max-width:none;margin-bottom:16px}
+.ep-carousel{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  padding-bottom:8px;
+}
+.ep-carousel::-webkit-scrollbar{display:none}
+.ep-card{
+  flex:0 0 185px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  text-align:left;
+  cursor:pointer;
+  scroll-snap-align:start;
+}
+.ep-thumb{
+  position:relative;
+  width:100%;
+  aspect-ratio:9/16;
+  border-radius:14px;
+  overflow:hidden;
+  background:#090b10;
+  border:1px solid rgba(242,245,249,.12);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+  transition:border-color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.ep-card:hover .ep-thumb{
+  border-color:rgba(226,52,42,.65);
+  transform:translateY(-2px);
+}
+.ep-thumb img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center 18%;
+  filter:brightness(.92);
+  transition:transform .8s var(--ease),filter .3s var(--ease);
+}
+.ep-card:hover .ep-thumb img{
+  transform:scale(1.04);
+  filter:brightness(1);
+}
+.ep-num{
+  position:absolute;top:10px;left:10px;z-index:3;
+  min-width:26px;height:26px;padding:0 7px;
+  display:grid;place-items:center;
+  border-radius:7px;
+  background:rgba(8,10,15,.72);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(242,245,249,.18);
+  font-family:"Anonymous Pro",monospace;
+  font-size:11px;font-weight:700;color:var(--paper);
+}
+.ep-dur{
+  position:absolute;top:10px;right:10px;z-index:3;
+  padding:4px 8px;
+  border-radius:7px;
+  background:rgba(8,10,15,.72);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(242,245,249,.16);
+  font-family:"Anonymous Pro",monospace;
+  font-size:10px;letter-spacing:.06em;color:rgba(242,245,249,.88);
+}
+.ep-play{
+  position:absolute;right:10px;bottom:10px;z-index:3;
+  width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(8,10,15,.72);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(242,245,249,.26);
+  color:var(--paper);
+  transition:background .25s var(--ease),border-color .25s var(--ease);
+}
+.ep-card:hover .ep-play{
+  background:var(--red);
+  border-color:var(--red);
+}
+.ep-name{
+  width:fit-content;
+  font-family:"Bodoni Moda",serif;
+  font-size:15.5px;
+  line-height:1.2;
+  color:rgba(242,245,249,.92);
+  background:rgba(242,245,249,.06);
+  backdrop-filter:blur(6px);
+  border-radius:999px;
+  padding:5px 13px;
+  font-variant-numeric:lining-nums tabular-nums;
+  transition:background .25s var(--ease),color .25s var(--ease);
+}
+.ep-card:hover .ep-name{
+  background:rgba(226,52,42,.22);
+  color:var(--paper);
+}
+@media(max-width:660px){
+  .ep-card{flex:0 0 168px}
+  .ep-name{font-size:15px}
+}
+
+/* ===== Единый стиль цифр, бейджей длительности и громкости плеера ===== */
+.ep-num,.ep-dur,.vid-dur,.series-badge,.pd-kicker,.pd-title,.video-modal-head h3,.img-modal-head h3,.vm-time,#imgCount{
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.vid-dur{
+  position:absolute;top:12px;right:12px;z-index:4;
+  padding:4px 9px;
+  border-radius:7px;
+  background:rgba(8,10,15,.72);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(242,245,249,.16);
+  font-family:"Anonymous Pro",monospace;
+  font-size:10.5px;letter-spacing:.06em;color:rgba(242,245,249,.9);
+  pointer-events:none;
+}
+.lingerie-carousel .pd-kicker,.gta-carousel .pd-kicker,.shallow-carousel .pd-kicker{
+  display:inline-block;
+  width:fit-content;
+  padding:4px 8px;
+  border-radius:7px;
+  background:rgba(8,10,15,.72);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(242,245,249,.16);
+  color:rgba(242,245,249,.9);
+  letter-spacing:.08em;
+}
+.vm-time{min-width:auto;white-space:nowrap}
+.vm-vol-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  flex:none;
+}
+.vm-vol{
+  position:absolute;
+  bottom:calc(100% + 10px);
+  left:50%;
+  transform:translateX(-50%) translateY(6px);
+  width:38px;
+  height:112px;
+  padding:10px 0;
+  border-radius:999px;
+  background:rgba(10,13,20,.92);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(242,245,249,.18);
+  box-shadow:0 14px 36px rgba(0,0,0,.6);
+  display:grid;
+  place-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s var(--ease),transform .2s var(--ease);
+  z-index:10;
+}
+.vm-vol-wrap.is-open .vm-vol{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateX(-50%) translateY(0);
+}
+.vm-vol input{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:88px;
+  height:24px;
+  transform:translate(-50%,-50%) rotate(-90deg);
+  margin:0;
+}
+
+/* ===== Единые отступы секций, объёмные тени и единый тон карточек ===== */
+main section:not(.hero){
+  padding-top:64px!important;
+  padding-bottom:0!important;
+  margin:0!important;
+}
+#works{padding-top:28px!important}
+#apply{padding-bottom:72px!important}
+[data-vgroup="anim"]{padding-top:64px!important}
+.cinema-case{
+  padding-top:0!important;
+  padding-bottom:0!important;
+  border-top:0!important;
+}
+.campaign-story{
+  border-top:0!important;
+  padding-top:0!important;
+  margin-top:24px!important;
+}
+.uc-grid,.product-duo{margin-bottom:0!important}
+.lingerie-carousel,.gta-carousel,.shallow-carousel,.ep-carousel{padding:8px 2px 10px!important}
+.uni-head{
+  max-width:none!important;
+  margin:0 auto 28px!important;
+  padding-top:0!important;
+  border-top:0!important;
+}
+.series-intro{
+  max-width:none!important;
+  margin:0 auto 28px!important;
+  padding-top:64px!important;
+  border-top:0!important;
+}
+.case-head{
+  margin-top:0!important;
+  margin-bottom:28px!important;
+}
+.lingerie-hero,.gta-hero{
+  margin:0 auto 24px!important;
+}
+.ep-wrap{
+  margin-top:0!important;
+}
+.pd-card{
+  border:1px solid rgba(242,245,249,.11);
+  box-shadow:0 22px 50px -12px rgba(0,0,0,.78),0 8px 20px -6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.pd-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(226,52,42,.45);
+  box-shadow:0 30px 64px -12px rgba(0,0,0,.88),0 12px 26px -6px rgba(226,52,42,.16),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.ep-thumb{
+  border:1px solid rgba(242,245,249,.11);
+  box-shadow:0 20px 44px -12px rgba(0,0,0,.78),0 8px 18px -6px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.ep-card:hover .ep-thumb{
+  transform:translateY(-4px);
+  border-color:rgba(226,52,42,.5);
+  box-shadow:0 28px 56px -12px rgba(0,0,0,.88),0 10px 24px -6px rgba(226,52,42,.16),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.pd-card > img{
+  filter:saturate(.9) brightness(.84);
+}
+.pd-card .pd-shade{
+  background:linear-gradient(180deg,rgba(6,8,12,.06) 22%,rgba(6,8,12,.58) 60%,rgba(6,8,12,.94) 100%);
+}
 </style>
 
 <style>
@@ -2400,9 +2979,8 @@ body.mnav-lock{overflow:hidden}
 <a href="#works">Реклама</a>
 <a href="#animation">Мультики</a>
 <a href="#realism">Реализм</a>
-<a href="#photo">Фото</a>
+<a href="#lipsync">Липсинг</a>
 <a href="#process">Процесс</a>
-<a href="#prices">Цены</a>
 <a href="#apply">Контакт</a>
 <a class="hdr-tg" href="https://t.me/neyroshka_ai" target="_blank" rel="noopener">Telegram →</a>
 </nav>
@@ -2415,9 +2993,8 @@ body.mnav-lock{overflow:hidden}
   <a href="#works">Реклама</a>
   <a href="#animation">Мультики</a>
   <a href="#realism">Реализм</a>
-  <a href="#photo">Фото</a>
+  <a href="#lipsync">Липсинг</a>
   <a href="#process">Процесс</a>
-  <a href="#prices">Цены</a>
   <a href="#apply">Контакт</a>
   <a class="mnav-tg" href="https://t.me/neyroshka_ai" target="_blank" rel="noopener">Написать в Telegram →</a>
 </div>
@@ -2435,7 +3012,6 @@ body.mnav-lock{overflow:hidden}
 <div class="acts rv">
 <a class="btn solid" href="https://t.me/neyroshka_ai" target="_blank" rel="noopener">Написать в Telegram →</a>
 <a class="btn" href="#video">Смотреть видео →</a>
-<a class="btn" href="#photo">AI-фото</a>
 </div>
 </div>
 
@@ -2448,99 +3024,112 @@ body.mnav-lock{overflow:hidden}
 <section id="works" style="scroll-margin-top:80px">
 <span id="video" aria-hidden="true"></span>
   <div class="shell">
-<article class="cinema-case rv">
-      <div class="case-sep"><span>Concept / product campaign</span></div>
+    <div class="pf-filters rv" role="tablist" aria-label="Фильтр портфолио">
+      <button class="pf-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">Все работы</button>
+      <button class="pf-btn" type="button" data-filter="ads" role="tab" aria-selected="false">Реклама</button>
+      <button class="pf-btn" type="button" data-filter="anim" role="tab" aria-selected="false">Анимация</button>
+      <button class="pf-btn" type="button" data-filter="real" role="tab" aria-selected="false">Реализм</button>
+      <button class="pf-btn" type="button" data-filter="lipsync" role="tab" aria-selected="false">Липсинг</button>
+      <button class="pf-btn" type="button" data-filter="vertical" role="tab" aria-selected="false">Reels · 9:16</button>
+    </div>
+    <div id="pf-vertical-grid" class="uc-grid pf-vertical-grid" hidden aria-label="Вертикальные видео 9:16"></div>
+
+<div data-vgroup="ads">
+    <article class="cinema-case rv">
+      <div class="case-sep"><span>Fashion / lingerie campaign</span></div>
 
       <div class="case-head">
-        <h3 class="tt">Рекламная кампания <span class="it">без съёмки</span></h3>
-        <p>Серия AI-кадров и вертикальный ролик, собранные в одной визуальной системе под digital-рекламу.</p>
+        <h3 class="tt">Рекламная кампания <span class="it">нижнего белья</span></h3>
+        <p>Имиджевый AI-ролик и серия из 15 кадров в единой локации и цвете без реальной съёмки.</p>
       </div>
 
-      <div class="product-duo">
-        <button class="pd-card video-open" type="button"
-                data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788102101/%D0%A1%D0%BE%D0%B4%D0%B0_%D1%83%D0%B4%D0%B0%D1%87%D0%BD%D0%BE%D0%B5_yqktqq.mp4"
-                data-title="Рекламная кампания без съёмки"
-                aria-label="Открыть рекламный AI-ролик">
-          <img loading="lazy" decoding="async" width="720" height="1280" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_0/v1788102101/%D0%A1%D0%BE%D0%B4%D0%B0_%D1%83%D0%B4%D0%B0%D1%87%D0%BD%D0%BE%D0%B5_yqktqq.jpg" alt="Кадр из рекламного AI-ролика с продуктом">
-          <span class="pd-shade"></span>
-          <span class="pd-copy">
-            <span class="pd-kicker">01 / video</span>
-            <span class="pd-title">Рекламная<br>кампания</span>
-            <span class="pd-note">Продукт и digital-реклама без офлайн-съёмки.</span>
-            <span class="pd-link">Смотреть →</span>
-          </span>
-        </button>
-
+      <div class="lingerie-hero">
         <button class="pd-card is-wide video-open" type="button"
-                data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788113504/hf_20260830_171818_e6b9acb5-3fb7-4dcb-8167-79ee03c42d0e_dbdcqm.mp4"
-                data-title="Отдельный продуктовый ролик"
-                aria-label="Открыть отдельный продуктовый ролик">
-          <img loading="lazy" decoding="async" width="1280" height="720" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_0/v1788113504/hf_20260830_171818_e6b9acb5-3fb7-4dcb-8167-79ee03c42d0e_dbdcqm.jpg" alt="Обложка отдельного продуктового AI-ролика">
+                data-video="videos/lingerie.mp4"
+                data-title="Рекламная кампания нижнего белья"
+                aria-label="Открыть ролик рекламной кампании нижнего белья">
+          <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/lingerie-cover.jpg" alt="Кадр из рекламного AI-ролика нижнего белья">
+          <span class="vid-dur" aria-hidden="true">0:32</span>
           <span class="pd-shade"></span>
           <span class="pd-copy">
-            <span class="pd-kicker">02 / product</span>
-            <span class="pd-title">Продуктовый<br>ролик</span>
-            <span class="pd-note">Hero-shot упаковки: свет, фактура, без модели.</span>
+            <span class="pd-kicker">01 / campaign video · 16:9</span>
+            <span class="pd-title">Имиджевый ролик</span>
+            <span class="pd-note">Сюжетная реклама бренда в единой локации и свете.</span>
             <span class="pd-link">Смотреть →</span>
           </span>
         </button>
       </div>
 
       <div class="campaign-story">
-        <div class="uc-grid campaign-frames" aria-label="Кадры рекламной кампании">
-      <figure class="pd-card is-photo img-open" tabindex="0">
-        <img width="1023" height="1537" loading="lazy" decoding="async" src="https://www.neyroshka-ai.ru/images/soda/c243f51f-2ecf-4e4a-beec-86c4d61dec14.png" alt="Кадр концептуальной рекламной кампании продукта" style="aspect-ratio:1023/1537">
-        <span class="pd-shade"></span>
-        <span class="pd-copy"><span class="pd-kicker">01 / campaign frame</span></span>
-      </figure>
-      <figure class="pd-card is-photo img-open" tabindex="0">
-        <img width="1023" height="1537" loading="lazy" decoding="async" src="https://www.neyroshka-ai.ru/images/soda/ChatGPT%20Image%2030%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2018_58_43.png" alt="Кадр концептуальной рекламной кампании продукта" style="aspect-ratio:1023/1537">
-        <span class="pd-shade"></span>
-        <span class="pd-copy"><span class="pd-kicker">03 / campaign frame</span></span>
-      </figure>
-      <figure class="pd-card is-photo img-open" tabindex="0">
-        <img width="1023" height="1537" loading="lazy" decoding="async" src="https://www.neyroshka-ai.ru/images/soda/e5ef496c-286e-44ed-9d14-7d738d26b468.png" alt="Кадр концептуальной рекламной кампании продукта" style="aspect-ratio:1023/1537">
-        <span class="pd-shade"></span>
-        <span class="pd-copy"><span class="pd-kicker">05 / campaign frame</span></span>
-      </figure>
-      <figure class="pd-card is-photo img-open" tabindex="0">
-        <img width="1024" height="1536" loading="lazy" decoding="async" src="https://www.neyroshka-ai.ru/images/soda/ChatGPT%20Image%2030%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2018_28_17.png" alt="Кадр концептуальной рекламной кампании продукта" style="aspect-ratio:1024/1536">
-        <span class="pd-shade"></span>
-        <span class="pd-copy"><span class="pd-kicker">02 / campaign frame</span></span>
-      </figure>
-      <figure class="pd-card is-photo img-open" tabindex="0">
-        <img width="1536" height="1024" loading="lazy" decoding="async" src="https://www.neyroshka-ai.ru/images/soda/9d10aa58-d90b-457b-8b39-1182f4002513.png" alt="Кадр концептуальной рекламной кампании продукта" style="aspect-ratio:1536/1024">
-        <span class="pd-shade"></span>
-        <span class="pd-copy"><span class="pd-kicker">04 / campaign frame</span></span>
-      </figure>
-      <figure class="pd-card is-photo img-open" tabindex="0">
-        <img width="1023" height="1537" loading="lazy" decoding="async" src="https://www.neyroshka-ai.ru/images/soda/ChatGPT%20Image%2030%20%D0%B0%D0%B2%D0%B3.%202026%20%D0%B3.%2C%2021_34_58.png" alt="Кадр концептуальной рекламной кампании продукта" style="aspect-ratio:1023/1537">
-        <span class="pd-shade"></span>
-        <span class="pd-copy"><span class="pd-kicker">06 / campaign frame</span></span>
-      </figure>
-      <figure class="pd-card is-photo img-open" tabindex="0">
-        <img width="1537" height="1023" loading="lazy" decoding="async" src="https://www.neyroshka-ai.ru/images/soda/b9cd6fb2-480c-4b53-989f-57d8a3cd8275.png" alt="Продуктовый кадр с пачкой соды и порошком" style="aspect-ratio:1537/1023">
-        <span class="pd-shade"></span>
-        <span class="pd-copy"><span class="pd-kicker">07 / campaign frame</span></span>
-      </figure>
-    </div>
+        <div class="strip-head">
+          <span class="strip-label">Кадры кампании · 15 фото</span>
+          <div class="strip-nav">
+            <button class="strip-btn" type="button" data-strip-dir="-1" aria-label="Прокрутить кадры влево">‹</button>
+            <button class="strip-btn" type="button" data-strip-dir="1" aria-label="Прокрутить кадры вправо">›</button>
+          </div>
+        </div>
+        <div class="lingerie-carousel" id="lingerieCarousel" aria-label="Кадры рекламной кампании нижнего белья"
+             data-gallery-cap="FASHION / CAMPAIGN STILLS"
+             data-gallery-title="Рекламная кампания нижнего белья"
+             data-gallery="[&quot;images/lingerie/1.png&quot;,&quot;images/lingerie/2.png&quot;,&quot;images/lingerie/3.png&quot;,&quot;images/lingerie/4.png&quot;,&quot;images/lingerie/5.png&quot;,&quot;images/lingerie/6.png&quot;,&quot;images/lingerie/7.png&quot;,&quot;images/lingerie/8.png&quot;,&quot;images/lingerie/9.png&quot;,&quot;images/lingerie/10.png&quot;,&quot;images/lingerie/11.png&quot;,&quot;images/lingerie/12.png&quot;,&quot;images/lingerie/13.png&quot;,&quot;images/lingerie/14.png&quot;,&quot;images/lingerie/15.png&quot;]">
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="0"><img loading="lazy" decoding="async" src="images/lingerie/1.png" alt="Кадр кампании нижнего белья 01"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">01 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="1"><img loading="lazy" decoding="async" src="images/lingerie/2.png" alt="Кадр кампании нижнего белья 02"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">02 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="2"><img loading="lazy" decoding="async" src="images/lingerie/3.png" alt="Кадр кампании нижнего белья 03"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">03 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="3"><img loading="lazy" decoding="async" src="images/lingerie/4.png" alt="Кадр кампании нижнего белья 04"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">04 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="4"><img loading="lazy" decoding="async" src="images/lingerie/5.png" alt="Кадр кампании нижнего белья 05"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">05 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="5"><img loading="lazy" decoding="async" src="images/lingerie/6.png" alt="Кадр кампании нижнего белья 06"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">06 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="6"><img loading="lazy" decoding="async" src="images/lingerie/7.png" alt="Кадр кампании нижнего белья 07"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">07 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="7"><img loading="lazy" decoding="async" src="images/lingerie/8.png" alt="Кадр кампании нижнего белья 08"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">08 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="8"><img loading="lazy" decoding="async" src="images/lingerie/9.png" alt="Кадр кампании нижнего белья 09"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">09 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="9"><img loading="lazy" decoding="async" src="images/lingerie/10.png" alt="Кадр кампании нижнего белья 10"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">10 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="10"><img loading="lazy" decoding="async" src="images/lingerie/11.png" alt="Кадр кампании нижнего белья 11"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">11 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="11"><img loading="lazy" decoding="async" src="images/lingerie/12.png" alt="Кадр кампании нижнего белья 12"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">12 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="12"><img loading="lazy" decoding="async" src="images/lingerie/13.png" alt="Кадр кампании нижнего белья 13"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">13 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="13"><img loading="lazy" decoding="async" src="images/lingerie/14.png" alt="Кадр кампании нижнего белья 14"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">14 / 15</span></span></figure>
+          <figure class="pd-card is-photo img-open" tabindex="0" data-index="14"><img loading="lazy" decoding="async" src="images/lingerie/15.png" alt="Кадр кампании нижнего белья 15"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">15 / 15</span></span></figure>
+        </div>
       </div>
     </article>
+</div>
 
+<div data-vgroup="anim">
     <span id="animation" aria-hidden="true" style="display:block;height:0;scroll-margin-top:90px"></span>
     <div class="uni-head rv">
       <span class="case-kicker">Анимация</span>
       <h2 class="tt">Анимация <span class="it">и мультфильмы</span></h2>
       <p>Разные визуальные направления под рекламные ролики и сюжетные сцены.</p>
     </div>
-    <div class="uc-grid rv">
+    <div class="uc-grid anim-films rv">
       <button class="pd-card is-wide video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788888890/%D0%B0%D0%B8%D0%B4_%D0%B8_%D0%BF%D0%B5%D1%80%D1%81%D0%B5%D1%84%D0%BE%D0%BD%D0%B0_480_qejajg.mp4" data-title="Аид и Персефона — короткометражный мультфильм" aria-label="Открыть мультфильм «Аид и Персефона»">
         <img loading="lazy" decoding="async" width="854" height="480" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_8/v1788888890/%D0%B0%D0%B8%D0%B4_%D0%B8_%D0%BF%D0%B5%D1%80%D1%81%D0%B5%D1%84%D0%BE%D0%BD%D0%B0_480_qejajg.jpg" alt="Кадр из анимационной короткометражки «Аид и Персефона»">
+        <span class="vid-dur" aria-hidden="true">2:16</span>
         <span class="pd-shade"></span>
         <span class="pd-copy">
           <span class="pd-kicker">03 / animation / short film</span>
           <span class="pd-title">Аид и Персефона</span>
-          <span class="pd-note">Короткометражный мультфильм с полноценной историей — 2:16, собственная визуальная стилистика.</span>
+          <span class="pd-note">Короткометражный мультфильм с полноценной историей и собственной визуальной стилистикой.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+      <button class="pd-card is-wide video-open" type="button" data-video="videos/rusalochka.mp4" data-title="Русалочка — короткометражное AI-видео" aria-label="Открыть видео «Русалочка»">
+        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/rusalochka-cover.jpg" alt="Кадр из видео «Русалочка»">
+        <span class="vid-dur" aria-hidden="true">1:20</span>
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">04 / animation / short film</span>
+          <span class="pd-title">Русалочка</span>
+          <span class="pd-note">Атмосферная короткометражная история и цельный визуальный мир.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+      <button class="pd-card is-wide video-open" type="button" data-video="videos/razorvi-krug.mp4" data-title="Разорви круг — анимационный ролик" aria-label="Открыть видео «Разорви круг»">
+        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/razorvi-krug-cover.jpg" alt="Кадр из анимационного видео «Разорви круг»">
+        <span class="vid-dur" aria-hidden="true">0:20</span>
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">05 / animation / cartoon</span>
+          <span class="pd-title">Разорви круг</span>
+          <span class="pd-note">Сюжетный ролик в мультяшной стилистике.</span>
           <span class="pd-link">Смотреть →</span>
         </span>
       </button>
@@ -2548,52 +3137,68 @@ body.mnav-lock{overflow:hidden}
 
 
     <div class="series-intro rv">
-      <span class="case-kicker">05 / character consistency</span>
-      <h3 class="tt">Одни персонажи <span class="it">в разных сценах</span></h3>
-      <p>Четыре сцены из одной вселенной: внешность, костюмы, цвет и light-схема держатся от кадра к кадру — это и есть самое сложное в AI-анимации.</p>
+      <span class="case-kicker">05 / AI-сериал · 10 серий</span>
+      <h3 class="tt">Сериал <span class="it">«Встреча»</span></h3>
+      <p>Десять серий с едиными персонажами, атмосферой и развитием сюжета от эпизода к эпизоду.</p>
     </div>
 
-    <div class="uc-grid series-grid rv">
-      <button class="pd-card series-card video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788889610/hf_20260907_120616_2fb254e0-7bc1-4f80-9a8e-5e2dda5dc003_xmejfe.mp4" data-title="Серия персонажей — сцена 01" aria-label="Открыть сцену 01">
-        <img loading="lazy" decoding="async" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1788889610/hf_20260907_120616_2fb254e0-7bc1-4f80-9a8e-5e2dda5dc003_xmejfe.jpg" alt="Кадр из серии анимационных сцен с одними персонажами">
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">Сцена 01 · 16:9 · 10 сек</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-      <button class="pd-card series-card video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788890221/%D0%9F%D1%80%D0%BE%D0%BF%D0%B0%D0%BB_%D1%8D%D0%B9%D1%87%D0%B0%D1%80_q8bztj.mp4" data-title="Серия персонажей — сцена 02" aria-label="Открыть сцену 02">
-        <img loading="lazy" decoding="async" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1788890221/%D0%9F%D1%80%D0%BE%D0%BF%D0%B0%D0%BB_%D1%8D%D0%B9%D1%87%D0%B0%D1%80_q8bztj.jpg" alt="Кадр из серии анимационных сцен с одними персонажами">
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">Сцена 02 · 16:9 · 10 сек</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-      <button class="pd-card series-card video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788890793/1_ly8ctx.mp4" data-title="Серия персонажей — сцена 03" aria-label="Открыть сцену 03">
-        <img loading="lazy" decoding="async" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1788890793/1_ly8ctx.jpg" alt="Кадр из серии анимационных сцен с одними персонажами">
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">Сцена 03 · 9:16 · 10 сек</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-      <button class="pd-card series-card video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788890814/3_zeaq4o.mp4" data-title="Серия персонажей — сцена 04" aria-label="Открыть сцену 04">
-        <img loading="lazy" decoding="async" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1788890814/3_zeaq4o.jpg" alt="Кадр из серии анимационных сцен с одними персонажами">
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">Сцена 04 · 9:16 · 10 сек</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-    </div>
-
-    <div class="uc-grid rv">
+    <div class="ep-wrap rv">
+      <div class="strip-head">
+        <span class="strip-label">Серии 1–10 · 9:16</span>
+        <div class="strip-nav">
+          <button class="strip-btn" type="button" data-strip-target="vstrechaCarousel" data-strip-dir="-1" aria-label="Предыдущие серии">‹</button>
+          <button class="strip-btn" type="button" data-strip-target="vstrechaCarousel" data-strip-dir="1" aria-label="Следующие серии">›</button>
+        </div>
       </div>
+
+      <div class="ep-carousel" id="vstrechaCarousel" aria-label="Серии AI-сериала «Встреча»">
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep1.mp4" data-title="Встреча — Серия 1" aria-label="Смотреть серию 1">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep1.png" alt="Сериал Встреча — Серия 1"><span class="ep-num">1</span><span class="ep-dur">0:31</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 1</span>
+        </button>
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep2.mp4" data-title="Встреча — Серия 2" aria-label="Смотреть серию 2">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep2.png" alt="Сериал Встреча — Серия 2"><span class="ep-num">2</span><span class="ep-dur">0:17</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 2</span>
+        </button>
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep3.mp4" data-title="Встреча — Серия 3" aria-label="Смотреть серию 3">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep3.png" alt="Сериал Встреча — Серия 3"><span class="ep-num">3</span><span class="ep-dur">0:20</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 3</span>
+        </button>
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep4.mp4" data-title="Встреча — Серия 4" aria-label="Смотреть серию 4">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep4.png" alt="Сериал Встреча — Серия 4"><span class="ep-num">4</span><span class="ep-dur">0:27</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 4</span>
+        </button>
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep5.mp4" data-title="Встреча — Серия 5" aria-label="Смотреть серию 5">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep5.png" alt="Сериал Встреча — Серия 5"><span class="ep-num">5</span><span class="ep-dur">0:21</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 5</span>
+        </button>
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep6.mp4" data-title="Встреча — Серия 6" aria-label="Смотреть серию 6">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep6.png" alt="Сериал Встреча — Серия 6"><span class="ep-num">6</span><span class="ep-dur">0:24</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 6</span>
+        </button>
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep7.mp4" data-title="Встреча — Серия 7" aria-label="Смотреть серию 7">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep7.png" alt="Сериал Встреча — Серия 7"><span class="ep-num">7</span><span class="ep-dur">0:24</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 7</span>
+        </button>
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep8.mp4" data-title="Встреча — Серия 8" aria-label="Смотреть серию 8">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep8.png" alt="Сериал Встреча — Серия 8"><span class="ep-num">8</span><span class="ep-dur">0:24</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 8</span>
+        </button>
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep9.mp4" data-title="Встреча — Серия 9" aria-label="Смотреть серию 9">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep9.png" alt="Сериал Встреча — Серия 9"><span class="ep-num">9</span><span class="ep-dur">0:24</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 9</span>
+        </button>
+        <button class="ep-card video-open" type="button" data-modal-ratio="9:16" data-video="videos/vstrecha/ep10.mp4" data-title="Встреча — Серия 10" aria-label="Смотреть серию 10">
+          <span class="ep-thumb"><img loading="lazy" decoding="async" src="videos/vstrecha/ep10.png" alt="Сериал Встреча — Серия 10"><span class="ep-num">10</span><span class="ep-dur">0:23</span><span class="ep-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ep-name">Серия 10</span>
+        </button>
+      </div>
+    </div>
+</div>
   </section>
 
 
-<section id="realism">
+<section id="realism" data-vgroup="real">
   <div class="shell">
     <div class="uni-head rv">
       <span class="case-kicker">Реализм</span>
@@ -2621,103 +3226,126 @@ body.mnav-lock{overflow:hidden}
           <span class="pd-link">Смотреть →</span>
         </span>
       </button>
-<button class="pd-card is-tall video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1787837836/%D1%84%D0%BE%D1%82%D0%BE%D1%81%D1%81%D0%B5%D1%82_%D1%81%D1%82%D1%80%D0%B5%D0%B9_%D0%BA%D0%B8%D0%B4%D1%81_jqrdoj.mp4" data-title="Фотосет в движении — вертикальный ролик" aria-label="Открыть вертикальный ролик">
+<button class="pd-card is-tall video-open" type="button" data-ratio="9:16" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1787837836/%D1%84%D0%BE%D1%82%D0%BE%D1%81%D1%81%D0%B5%D1%82_%D1%81%D1%82%D1%80%D0%B5%D0%B9_%D0%BA%D0%B8%D0%B4%D1%81_jqrdoj.mp4" data-title="Фотосет в движении — вертикальный ролик" aria-label="Открыть вертикальный ролик">
         <img loading="lazy" decoding="async" width="1080" height="1920" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1787837836/%D1%84%D0%BE%D1%82%D0%BE%D1%81%D1%81%D0%B5%D1%82_%D1%81%D1%82%D1%80%D0%B5%D0%B9_%D0%BA%D0%B8%D0%B4%D1%81_jqrdoj.jpg" alt="Кадр из вертикального реалистичного AI-ролика">
+        <span class="vid-dur" aria-hidden="true">0:28</span>
         <span class="pd-shade"></span>
         <span class="pd-copy">
           <span class="pd-kicker">07 / realism / vertical</span>
           <span class="pd-title">Фотосет в движении</span>
-          <span class="pd-note">Вертикальный ролик 9:16, 28 секунд — образ и свет держатся всю сцену.</span>
+          <span class="pd-note">Вертикальный ролик — образ и свет держатся всю сцену.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+<button class="pd-card is-wide video-open" type="button" data-video="videos/ulybaysya.mp4" data-title="Улыбайся — сюжетное реалистичное AI-видео" aria-label="Открыть: Улыбайся">
+        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/ulybaysya-cover.jpg" alt="Кадр из реалистичного AI-видео «Улыбайся»">
+        <span class="vid-dur" aria-hidden="true">1:05</span>
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">08 / realism / story</span>
+          <span class="pd-title">Улыбайся</span>
+          <span class="pd-note">Сюжетное реалистичное видео, живые эмоции и атмосфера.</span>
           <span class="pd-link">Смотреть →</span>
         </span>
       </button>
     </div>
+
+    <div class="series-intro rv">
+      <span class="case-kicker">09 / realism · GTA style</span>
+      <h3 class="tt">Реализм <span class="it">в стиле GTA</span></h3>
+      <p>Сюжетный AI-ролик и серия из 11 кадров в единой игровой эстетике и освещении.</p>
+    </div>
+
+    <div class="gta-hero rv">
+      <button class="pd-card is-wide video-open" type="button"
+              data-video="videos/gta.mp4"
+              data-title="Реализм в стиле GTA"
+              aria-label="Открыть видео «Реализм в стиле GTA»">
+        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/gta-cover.jpg" alt="Кадр из AI-видео в стиле GTA">
+        <span class="vid-dur" aria-hidden="true">1:07</span>
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">09 / realism · 16:9</span>
+          <span class="pd-title">Реализм в стиле GTA</span>
+          <span class="pd-note">Полная версия ролика: атмосфера, свет и единый мир.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="campaign-story rv">
+      <div class="strip-head">
+        <span class="strip-label">Кадры проекта · 11 фото</span>
+        <div class="strip-nav">
+          <button class="strip-btn" type="button" data-strip-target="gtaCarousel" data-strip-dir="-1" aria-label="Прокрутить кадры влево">‹</button>
+          <button class="strip-btn" type="button" data-strip-target="gtaCarousel" data-strip-dir="1" aria-label="Прокрутить кадры вправо">›</button>
+        </div>
+      </div>
+      <div class="gta-carousel" id="gtaCarousel" aria-label="Кадры проекта в стиле GTA"
+           data-gallery-cap="REALISM / GTA STYLE"
+           data-gallery-title="Реализм в стиле GTA"
+           data-gallery="[&quot;images/gta/1.png&quot;,&quot;images/gta/2.png&quot;,&quot;images/gta/3.png&quot;,&quot;images/gta/4.png&quot;,&quot;images/gta/5.png&quot;,&quot;images/gta/6.png&quot;,&quot;images/gta/7.png&quot;,&quot;images/gta/8.png&quot;,&quot;images/gta/9.png&quot;,&quot;images/gta/10.png&quot;,&quot;images/gta/11.png&quot;]">
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="0"><img loading="lazy" decoding="async" src="images/gta/1.png" alt="Кадр проекта GTA 01"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">01 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="1"><img loading="lazy" decoding="async" src="images/gta/2.png" alt="Кадр проекта GTA 02"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">02 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="2"><img loading="lazy" decoding="async" src="images/gta/3.png" alt="Кадр проекта GTA 03"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">03 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="3"><img loading="lazy" decoding="async" src="images/gta/4.png" alt="Кадр проекта GTA 04"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">04 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="4"><img loading="lazy" decoding="async" src="images/gta/5.png" alt="Кадр проекта GTA 05"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">05 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="5"><img loading="lazy" decoding="async" src="images/gta/6.png" alt="Кадр проекта GTA 06"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">06 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="6"><img loading="lazy" decoding="async" src="images/gta/7.png" alt="Кадр проекта GTA 07"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">07 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="7"><img loading="lazy" decoding="async" src="images/gta/8.png" alt="Кадр проекта GTA 08"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">08 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="8"><img loading="lazy" decoding="async" src="images/gta/9.png" alt="Кадр проекта GTA 09"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">09 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="9"><img loading="lazy" decoding="async" src="images/gta/10.png" alt="Кадр проекта GTA 10"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">10 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="10"><img loading="lazy" decoding="async" src="images/gta/11.png" alt="Кадр проекта GTA 11"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">11 / 11</span></span></figure>
+      </div>
+    </div>
   </section>
 
 
-<section id="photo">
+<section id="lipsync" data-vgroup="lipsync">
   <div class="shell">
     <div class="uni-head rv">
-      <span class="case-kicker">AI-фото</span>
-      <h2 class="tt">Фото для контента <span class="it">и рекламы</span></h2>
-      <p>AI-фотосессии, fashion, товарные и рекламные кадры — отдельной серией или в одной стилистике с видео.</p>
+      <span class="case-kicker">Липсинг</span>
+      <h2 class="tt">Липсинг <span class="it">и вокал</span></h2>
+      <p>Точная синхронизация мимики, эмоций и артикуляции с музыкой и речью.</p>
     </div>
     <div class="uc-grid rv">
-      <figure class="pd-card is-photo img-open has-series" tabindex="0" data-gallery="[&quot;https://www.neyroshka-ai.ru/images/ai-photo/story/b98783af-203e-45a2-a49c-64dd21e7a30a.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/geisha/05256c02-fe9c-48c1-a6e8-88e4228bc732.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/geisha/16af7116-3517-47d3-bdae-6ffd54cfff31.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/geisha/5cd518a6-6298-4734-839f-7ff2f2e2bfee.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/geisha/8c9ce245-a08a-47b8-9c7f-eddb28400395.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/geisha/98604795-1fd5-4b36-a4eb-a5133d20e9d6.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/geisha/a06fbe0a-1304-4e15-a14d-bd114d5dcbf5.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/geisha/c6044540-9475-4b05-b79c-a5149a4b13bc.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/geisha/d9d2e79d-6c1f-451b-b330-6c7d10ae7d0d.png&quot;]">
-        <img loading="lazy" decoding="async" width="1023" height="1537" src="https://www.neyroshka-ai.ru/images/ai-photo/story/b98783af-203e-45a2-a49c-64dd21e7a30a.png" alt="AI-фотосессия" style="aspect-ratio:1023/1537">
-        <span class="series-badge" aria-hidden="true">9</span>
+      <button class="pd-card is-tall video-open" type="button" data-ratio="9:16" data-video="videos/shallow.mp4" data-title="Shallow — AI-липсинг" aria-label="Открыть: Shallow">
+        <img loading="lazy" decoding="async" width="1080" height="1920" src="videos/shallow-cover.jpg" alt="Кадр из AI-липсинга «Shallow»">
+        <span class="vid-dur" aria-hidden="true">0:35</span>
         <span class="pd-shade"></span>
         <span class="pd-copy">
-          <span class="pd-kicker">01 / photoset</span>
-          <span class="pd-title">AI-фотосессии</span>
-          <span class="pd-note">Личные образы, fashion, пары, экспертный контент.</span>
-          <span class="pd-link">Смотреть серию · 9 фото →</span>
+          <span class="pd-kicker">01 / lip-sync · 9:16</span>
+          <span class="pd-title">Shallow</span>
+          <span class="pd-note">Вокальный липсинг: точная синхронизация губ, взгляда и эмоций.</span>
+          <span class="pd-link">Смотреть →</span>
         </span>
-      </figure>
-      <figure class="pd-card is-photo img-open has-series" tabindex="0" data-gallery="[&quot;https://www.neyroshka-ai.ru/images/ai-photo/photoset/vidu-image-3333474384618348.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/red/vidu-image-3333466221066792.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/red/vidu-image-3333477049444384.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/red/vidu-image-3333479222572912.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/red/vidu-image-3333483580139500.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/red/vidu-image-3333505129175030.png&quot;]">
-        <img loading="lazy" decoding="async" width="1088" height="1920" src="https://www.neyroshka-ai.ru/images/ai-photo/photoset/vidu-image-3333474384618348.png" alt="AI-фотосессия" style="aspect-ratio:1088/1920">
-        <span class="series-badge" aria-hidden="true">6</span>
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">02 / fashion</span>
-          <span class="pd-title">Образы и серии</span>
-          <span class="pd-note">Персонажи, fashion и визуальные серии.</span>
-          <span class="pd-link">Смотреть серию · 6 фото →</span>
-        </span>
-      </figure>
-      <figure class="pd-card is-photo img-open has-series" tabindex="0" data-gallery="[&quot;https://www.neyroshka-ai.ru/images/product/d95160ad-9255-493a-905d-5642faaf9793.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/photosession/1ded6e04-38e8-4b5c-a72a-8413c6556f65.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/photosession/48c971e5-5a69-40c5-979a-1eb7da0a7c4b.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/photosession/6bdfc988-e184-4528-ac66-b0a085ad26af.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/photosession/7329a387-d0ee-46f4-a719-5cde26651656.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/photosession/9e82157f-00e5-4b65-bf36-569c911000c4.png&quot;]">
-        <img loading="lazy" decoding="async" width="1023" height="1537" src="https://www.neyroshka-ai.ru/images/product/d95160ad-9255-493a-905d-5642faaf9793.png" alt="Фото товара" style="aspect-ratio:1023/1537">
-        <span class="series-badge" aria-hidden="true">6</span>
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">03 / product</span>
-          <span class="pd-title">Фото товара</span>
-          <span class="pd-note">Предметные и рекламные сцены.</span>
-          <span class="pd-link">Смотреть серию · 6 фото →</span>
-        </span>
-      </figure>
-      <figure class="pd-card is-photo img-open has-series" tabindex="0" data-gallery="[&quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/cream/04aed4b3-a954-4d79-98a2-3dc51c8c6415.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/cream/31f3bd88-ecfb-4f9c-af8a-b1a462512cc5.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/cream/3dc49ae6-179b-4c56-b1d7-47f13164c01c.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/cream/4a93f31e-01a3-45b7-9ec4-6b4378a10863.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/cream/6a6b2aec-af8f-4fc8-bd64-7e24f12071db.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/cream/7782026f-a8b1-469f-9891-b2e74049f2c6.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/cream/e5f984fb-1ae2-4d1b-893a-48e29d4ba866.png&quot;, &quot;https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/cream/ef813434-d2b0-4837-94df-931041ee7860.png&quot;]">
-        <img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/heydiana/neyroshka-site/main/images/cream/04aed4b3-a954-4d79-98a2-3dc51c8c6415.png" alt="Рекламное фото товара" style="aspect-ratio:1024/1536">
-        <span class="series-badge" aria-hidden="true">8</span>
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">04 / product</span>
-          <span class="pd-title">Рекламный кадр</span>
-          <span class="pd-note">Продукт в готовой визуальной сцене.</span>
-          <span class="pd-link">Смотреть серию · 8 фото →</span>
-        </span>
-      </figure>
+      </button>
     </div>
-  </section>
 
-<section id="before-after">
-  <div class="shell">
-    <div class="uni-head rv">
-      <span class="case-kicker">До / после</span>
-      <h2 class="tt">Из исходника <span class="it">в готовый образ</span></h2>
-      <p>Обычное фото на телефон — достаточный исходник. Внешность сохраняется, меняются свет, окружение и подача.</p>
+    <div class="campaign-story rv">
+      <div class="strip-head">
+        <span class="strip-label">Фотосессия к проекту · 7 фото</span>
+        <div class="strip-nav">
+          <button class="strip-btn" type="button" data-strip-target="shallowCarousel" data-strip-dir="-1" aria-label="Прокрутить фото влево">‹</button>
+          <button class="strip-btn" type="button" data-strip-target="shallowCarousel" data-strip-dir="1" aria-label="Прокрутить фото вправо">›</button>
+        </div>
+      </div>
+      <div class="shallow-carousel" id="shallowCarousel" aria-label="Фотосессия к проекту Shallow"
+           data-gallery-cap="LIP-SYNC / PHOTOSHOOT"
+           data-gallery-title="Shallow — фотосессия"
+           data-gallery="[&quot;images/shallow/1.png&quot;,&quot;images/shallow/2.png&quot;,&quot;images/shallow/3.png&quot;,&quot;images/shallow/4.png&quot;,&quot;images/shallow/5.png&quot;,&quot;images/shallow/6.png&quot;,&quot;images/shallow/7.png&quot;]">
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="0"><img loading="lazy" decoding="async" src="images/shallow/1.png" alt="Фотосессия Shallow 01"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">01 / 07</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="1"><img loading="lazy" decoding="async" src="images/shallow/2.png" alt="Фотосессия Shallow 02"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">02 / 07</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="2"><img loading="lazy" decoding="async" src="images/shallow/3.png" alt="Фотосессия Shallow 03"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">03 / 07</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="3"><img loading="lazy" decoding="async" src="images/shallow/4.png" alt="Фотосессия Shallow 04"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">04 / 07</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="4"><img loading="lazy" decoding="async" src="images/shallow/5.png" alt="Фотосессия Shallow 05"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">05 / 07</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="5"><img loading="lazy" decoding="async" src="images/shallow/6.png" alt="Фотосессия Shallow 06"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">06 / 07</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="6"><img loading="lazy" decoding="async" src="images/shallow/7.png" alt="Фотосессия Shallow 07"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">07 / 07</span></span></figure>
+      </div>
     </div>
-    <div class="uc-grid rv">
-      <figure class="pd-card is-photo img-open" tabindex="0">
-        <img loading="lazy" decoding="async" width="960" height="1280" src="https://www.neyroshka-ai.ru/images/ai-photo/source/photo_2026-04-27_00-14-24.jpg" alt="Исходное фото">
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">До / исходник</span>
-          <span class="pd-title">Обычное фото</span>
-          <span class="pd-note">Снято на телефон, без света и студии.</span>
-        </span>
-      </figure>
-      <figure class="pd-card is-photo img-open" tabindex="0">
-        <img loading="lazy" decoding="async" width="1023" height="1537" src="https://www.neyroshka-ai.ru/images/ai-photo/result/6c0ce960-033d-47a2-ada8-1a730858d528.png" alt="Результат AI-фотосессии">
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">После / результат</span>
-          <span class="pd-title">Готовый образ</span>
-          <span class="pd-note">Внешность та же — свет, окружение и подача другие.</span>
-        </span>
-      </figure>
-    </div>
+  </div>
 </section>
+
 
 <section id="process">
   <div class="shell">
@@ -2733,55 +3361,6 @@ body.mnav-lock{overflow:hidden}
       <div class="beat"><span class="n">04</span><h3 class="tt">Создание</h3><p>Собираю фото или видео, показываю промежуточный результат и вношу правки.</p></div>
       <div class="beat"><span class="n">05</span><h3 class="tt">Результат</h3><p>Передаю готовые материалы в нужном формате и разрешении.</p></div>
     </div>
-  </div>
-</section>
-
-<section id="prices">
-  <div class="shell">
-    <div class="uni-head rv">
-      <span class="case-kicker">Цены</span>
-      <h2 class="tt">Форматы <span class="it">и стоимость</span></h2>
-      <p>Точная стоимость зависит от объёма и сложности задачи и фиксируется до начала работы.</p>
-    </div>
-    <div class="tiers rv">
-      <div class="tier">
-        <span class="case-kicker">01 / video</span>
-        <h3 class="tt">AI-видео</h3>
-        <span class="amt">от 2 500 ₽</span>
-        <ul>
-          <li>длительность ролика</li>
-          <li>количество сцен</li>
-          <li>сложность движения и камеры</li>
-          <li>сценарий и раскадровка</li>
-          <li>звук, титры и монтаж</li>
-          <li>объём правок и срочность</li>
-        </ul>
-        <a class="btn tier-btn" href="https://t.me/neyroshka_ai" target="_blank" rel="noopener">Обсудить →</a>
-      </div>
-      <div class="tier">
-        <span class="case-kicker">02 / photo</span>
-        <h3 class="tt">AI-фото</h3>
-        <span class="amt">от 1 200 ₽</span>
-        <ul>
-          <li>количество готовых кадров</li>
-          <li>сложность образа или сцены</li>
-          <li>сохранение внешности или продукта</li>
-          <li>количество персонажей и объектов</li>
-          <li>единая стилистика серии</li>
-          <li>ретушь, правки и срочность</li>
-        </ul>
-        <a class="btn tier-btn" href="https://t.me/neyroshka_ai" target="_blank" rel="noopener">Обсудить →</a>
-      </div>
-    </div>
-
-    <div class="price-terms rv">
-      <div class="price-term"><span class="case-kicker">Оплата</span><strong>50% предоплата</strong></div>
-      <div class="price-term"><span class="case-kicker">Правки</span><strong>2 круга включены</strong></div>
-      <div class="price-term"><span class="case-kicker">Срок</span><strong>2–7 рабочих дней</strong></div>
-    </div>
-
-    <p class="price-note rv">Цены указаны справочно и не являются публичной офертой (ст. 437 ГК РФ). Итоговая стоимость зависит от объёма и сложности задачи и фиксируется в переписке до начала работы.</p>
-
   </div>
 </section>
 
@@ -3064,11 +3643,13 @@ body.mnav-lock{overflow:hidden}
           <span class="vm-fill" id="vmFill"><i></i></span>
         </div>
         <span class="vm-time vm-dur" id="vmDur">0:00</span>
-        <button class="vm-btn" id="vmMute" type="button" aria-label="Звук">
-          <svg class="vm-i-on" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4 9v6h3.5L12 19V5L7.5 9zM15.5 8.5a4.5 4.5 0 0 1 0 7v-7z"/></svg>
-          <svg class="vm-i-off" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4 9v6h3.5L12 19V5L7.5 9zM15 9.4 16.4 8l4.2 4.2-1.4 1.4z"/><path d="M19.2 8 20.6 9.4 16.4 13.6 15 12.2z"/></svg>
-        </button>
-        <div class="vm-vol"><input id="vmVol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Громкость"></div>
+        <div class="vm-vol-wrap" id="vmVolWrap">
+          <button class="vm-btn" id="vmMute" type="button" aria-label="Громкость">
+            <svg class="vm-i-on" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4 9v6h3.5L12 19V5L7.5 9zM15.5 8.5a4.5 4.5 0 0 1 0 7v-7z"/></svg>
+            <svg class="vm-i-off" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4 9v6h3.5L12 19V5L7.5 9zM15 9.4 16.4 8l4.2 4.2-1.4 1.4z"/><path d="M19.2 8 20.6 9.4 16.4 13.6 15 12.2z"/></svg>
+          </button>
+          <div class="vm-vol"><input id="vmVol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Громкость"></div>
+        </div>
         <button class="vm-btn" id="vmFs" type="button" aria-label="Во весь экран">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM6 15v3h3v2H4v-5zm12 0h2v5h-5v-2h3z"/></svg>
         </button>
@@ -3103,6 +3684,7 @@ body.mnav-lock{overflow:hidden}
     lastFocused = document.activeElement;
     const src = card.dataset.video || "";
     title.textContent = card.dataset.title || "Видео";
+    modal.classList.toggle("is-vertical", card.dataset.ratio === "9:16" || card.dataset.modalRatio === "9:16");
     modal.classList.add("open");
     modal.setAttribute("aria-hidden","false");
     document.body.classList.add("video-modal-lock");
@@ -3134,8 +3716,93 @@ body.mnav-lock{overflow:hidden}
     lastFocused = null;
   }
 
-  document.querySelectorAll(".video-open").forEach(function(card){
+  function bindVideoCard(card){
     card.addEventListener("click", function(){ openVideo(card); });
+  }
+  document.querySelectorAll(".video-open").forEach(bindVideoCard);
+
+  /* Фильтры видео-портфолио и hover-тизеры */
+  const filterBtns = document.querySelectorAll(".pf-btn[data-filter]");
+  const vgroups = document.querySelectorAll("[data-vgroup]");
+  const vGrid = document.getElementById("pf-vertical-grid");
+  let vGridBuilt = false;
+
+  function attachHoverTeaser(card){
+    if(!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const src = card.dataset.video;
+    if(!src) return;
+    let vid = null;
+    let active = false;
+    card.addEventListener("mouseenter", function(){
+      active = true;
+      if(!vid){
+        vid = document.createElement("video");
+        vid.className = "pd-hover-video";
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.disablePictureInPicture = true;
+        vid.preload = "metadata";
+        vid.src = src;
+        vid.addEventListener("playing", function(){
+          if(active) card.classList.add("is-previewing");
+        });
+        card.insertBefore(vid, card.querySelector(".pd-shade"));
+      }
+      const p = vid.play();
+      if(p && typeof p.catch === "function") p.catch(function(){});
+    });
+    card.addEventListener("mouseleave", function(){
+      active = false;
+      card.classList.remove("is-previewing");
+      if(vid){ try{ vid.pause(); }catch(e){} }
+    });
+  }
+
+  document.querySelectorAll(".pd-card.video-open[data-video]").forEach(attachHoverTeaser);
+
+  function applyPortfolioFilter(key){
+    filterBtns.forEach(function(btn){
+      const on = btn.dataset.filter === key;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+
+    if(key === "vertical" && vGrid){
+      if(!vGridBuilt){
+        document.querySelectorAll('.pd-card.video-open[data-ratio="9:16"]').forEach(function(srcCard){
+          const clone = srcCard.cloneNode(true);
+          clone.classList.remove("is-previewing");
+          const oldVid = clone.querySelector(".pd-hover-video");
+          if(oldVid) oldVid.remove();
+          bindVideoCard(clone);
+          attachHoverTeaser(clone);
+          vGrid.appendChild(clone);
+        });
+        vGridBuilt = true;
+      }
+      vgroups.forEach(function(g){ g.classList.add("is-hidden-group"); });
+      vGrid.hidden = false;
+      return;
+    }
+
+    if(vGrid) vGrid.hidden = true;
+    vgroups.forEach(function(g){
+      const show = (key === "all") || (g.dataset.vgroup === key);
+      g.classList.toggle("is-hidden-group", !show);
+    });
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      applyPortfolioFilter(btn.dataset.filter || "all");
+    });
+  });
+
+  document.querySelectorAll('a[href="#works"], a[href="#video"], a[href="#animation"], a[href="#realism"], a[href="#photo"]').forEach(function(link){
+    link.addEventListener("click", function(){
+      applyPortfolioFilter("all");
+    });
   });
 
   modal.querySelectorAll("[data-video-close]").forEach(function(el){
@@ -3181,13 +3848,17 @@ body.mnav-lock{overflow:hidden}
   let list=[],idx=0;
   function show(){ pic.src=list[idx]; if(list.length>1) cnt.textContent=(idx+1)+' / '+list.length; }
   function open(el){
-    const g=el.dataset.gallery;
+    const host=el.dataset.gallery?el:el.closest('[data-gallery]');
+    const g=host?host.dataset.gallery:'';
     if(g){ try{ list=JSON.parse(g); }catch(e){ list=[]; } } else { list=[]; }
     if(!list.length){ const img=el.querySelector('img'); if(!img) return; list=[img.currentSrc||img.src]; }
-    idx=0;
+    const startIdx=parseInt(el.dataset.index||'0',10);
+    idx=(!isNaN(startIdx)&&startIdx>=0&&startIdx<list.length)?startIdx:0;
     m.classList.toggle('is-gallery',list.length>1);
     const k=el.querySelector('.pd-kicker'), t=el.querySelector('.pd-title');
-    cap.textContent=k?k.textContent:'PHOTO'; ttl.textContent=t?t.textContent:(el.querySelector('img')?.alt||'Фото');
+    const gCap=host?host.dataset.galleryCap:'', gTitle=host?host.dataset.galleryTitle:'';
+    cap.textContent=gCap||(k?k.textContent:'PHOTO');
+    ttl.textContent=gTitle||(t?t.textContent:(el.querySelector('img')?.alt||'Фото'));
     const img=el.querySelector('img'); pic.alt=img?img.alt:'';
     show();
     m.classList.add('open'); m.setAttribute('aria-hidden','false');
@@ -3203,6 +3874,15 @@ body.mnav-lock{overflow:hidden}
   next.addEventListener('click',e=>{e.stopPropagation();step(1)});
   m.addEventListener('click',function(e){ if(e.target===m||e.target.hasAttribute('data-img-close')) close(); });
   document.getElementById('imgModalClose').addEventListener('click',close);
+  document.querySelectorAll('.strip-btn[data-strip-dir]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      const targetId=btn.dataset.stripTarget||'lingerieCarousel';
+      const track=document.getElementById(targetId);
+      if(!track) return;
+      const dir=parseInt(btn.dataset.stripDir||'1',10)||1;
+      track.scrollBy({left:dir*460,behavior:'smooth'});
+    });
+  });
   document.addEventListener('keydown',function(e){
     if(!m.classList.contains('open')) return;
     if(e.key==='Escape') close();
@@ -3256,25 +3936,41 @@ body.mnav-lock{overflow:hidden}
   big.addEventListener('click',toggle);
   v.addEventListener('click',toggle);
 
-  const seek=e=>{ const r=bar.getBoundingClientRect(); const x=Math.min(Math.max(e.clientX-r.left,0),r.width);
-    if(v.duration) v.currentTime=x/r.width*v.duration; };
+  const seek=e=>{
+    const r=bar.getBoundingClientRect();
+    if(!r.width||!isFinite(v.duration)||!v.duration) return;
+    const ratio=Math.min(Math.max((e.clientX-r.left)/r.width,0),1);
+    const t=ratio*v.duration;
+    fill.style.width=(ratio*100)+'%';
+    cur.textContent=fmt(t);
+    v.currentTime=t;
+  };
   let drag=false;
-  bar.addEventListener('pointerdown',e=>{drag=true;bar.setPointerCapture(e.pointerId);seek(e)});
-  bar.addEventListener('pointermove',e=>{if(drag)seek(e)});
-  bar.addEventListener('pointerup',e=>{drag=false;bar.releasePointerCapture(e.pointerId)});
+  bar.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;bar.classList.add('is-dragging');try{bar.setPointerCapture(e.pointerId);}catch(_){}seek(e);});
+  bar.addEventListener('pointermove',e=>{if(drag)seek(e);});
+  const endDrag=e=>{if(!drag)return;drag=false;bar.classList.remove('is-dragging');try{bar.releasePointerCapture(e.pointerId);}catch(_){}};
+  bar.addEventListener('pointerup',endDrag);
+  bar.addEventListener('pointercancel',endDrag);
   bar.addEventListener('keydown',e=>{
     if(e.key==='ArrowRight'){v.currentTime=Math.min(v.duration,v.currentTime+5);e.preventDefault();}
     if(e.key==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-5);e.preventDefault();}
   });
 
-  mute.addEventListener('click',()=>{ v.muted=!v.muted; c.classList.toggle('muted',v.muted); vol.value=v.muted?0:v.volume; });
+  const volWrap=document.getElementById('vmVolWrap');
+  mute.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(volWrap) volWrap.classList.toggle('is-open');
+  });
+  document.addEventListener('click',e=>{
+    if(volWrap&&!volWrap.contains(e.target)) volWrap.classList.remove('is-open');
+  });
   vol.addEventListener('input',()=>{ v.volume=+vol.value; v.muted=+vol.value===0; c.classList.toggle('muted',v.muted); });
   fs.addEventListener('click',()=>{ (document.fullscreenElement?document.exitFullscreen():box.requestFullscreen?.()); });
 
   document.addEventListener('keydown',e=>{
     if(!document.getElementById('videoModal').classList.contains('open')) return;
     if(e.key===' '||e.key==='k'){ e.preventDefault(); toggle(); }
-    if(e.key==='m'){ mute.click(); }
+    if(e.key==='m'){ v.muted=!v.muted; c.classList.toggle('muted',v.muted); vol.value=v.muted?0:v.volume; }
     if(e.key==='f'){ fs.click(); }
   });
 })();
