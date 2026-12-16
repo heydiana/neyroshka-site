@@ -3610,7 +3610,7 @@ main section:not(.hero){
   if(!tc || !railname || !rail || !document.getElementById('ticks')) return;
 
   const sections=[
-    {sel:'.hero',          hash:'#top',       time:'00:01', name:'ОТКРЫТИЕ'},
+    {sel:'.hero',          hash:'',           time:'00:01', name:'ОТКРЫТИЕ'},
     {sel:'#works',         hash:'#works',     time:'00:06', name:'РЕКЛАМА'},
     {sel:'#animation',     hash:'#animation', time:'00:12', name:'МУЛЬТИКИ'},
     {sel:'#vstrecha',      hash:'#vstrecha',  time:'00:18', name:'СЕРИАЛ'},
@@ -3629,7 +3629,7 @@ main section:not(.hero){
     t.setAttribute('data-label',sec.name);
     const go=()=>{
       if(window.__pfResetFilter) window.__pfResetFilter();
-      if(history.replaceState) history.replaceState(null,'',sec.hash);
+      if(history.replaceState) history.replaceState(null,'',sec.hash||(location.pathname+location.search));
       const y=sec.el.getBoundingClientRect().top+scrollY-70;
       scrollTo({top:Math.max(0,y),behavior:'smooth'});
     };
@@ -3639,7 +3639,7 @@ main section:not(.hero){
   });
   const ticksList=[...ticksBox.querySelectorAll('i')];
 
-  let active=-1, swapTimer=null;
+  let active=-1, swapTimer=null, userScrolled=false;
 
   function paint(index){
     if(index===active || !sections[index]) return;
@@ -3653,6 +3653,10 @@ main section:not(.hero){
       railname.textContent=s.name;
       ticksList.forEach((tick,i)=>{const a=(i===index);tick.classList.toggle('active',a);tick.classList.toggle('on',a);});
       rail.classList.remove('swap');
+      if(userScrolled && history.replaceState && location.hash!=='#reels'){
+        const targetUrl=s.hash||(location.pathname+location.search);
+        if((location.hash||'')!==s.hash) history.replaceState(null,'',targetUrl);
+      }
     },110);
   }
 
@@ -3671,6 +3675,7 @@ main section:not(.hero){
 
   let raf=0;
   addEventListener('scroll',()=>{
+    userScrolled=true;
     if(raf) return;
     raf=requestAnimationFrame(()=>{raf=0;update()});
   },{passive:true});
