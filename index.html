@@ -2329,7 +2329,36 @@ main{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABogAAAO
 #photo .pd-note{font-size:12.5px}
 @media(max-width:660px){ #photo .uc-grid{grid-template-columns:minmax(0,320px)} }
 
-.rail .ticks i{cursor:pointer}
+.rail .ticks{pointer-events:auto}
+.rail .ticks i{
+  cursor:pointer;
+  pointer-events:auto;
+  position:relative;
+}
+.rail .ticks i::after{
+  content:attr(data-label);
+  position:absolute;
+  left:calc(100% + 12px);
+  top:50%;
+  transform:translateY(-50%) translateX(-4px);
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(10,13,20,.9);
+  border:1px solid rgba(242,245,249,.16);
+  color:var(--paper);
+  font-family:"Anonymous Pro",monospace;
+  font-size:9.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s var(--ease),transform .2s var(--ease);
+}
+.rail .ticks i:hover::after,.rail .ticks i:focus-visible::after{
+  opacity:1;
+  transform:translateY(-50%) translateX(0);
+}
 .rail .ticks i:hover{width:24px;background:rgba(242,245,249,.55)}
 .rail .ticks i:focus-visible{outline:1px solid var(--ice);outline-offset:3px}
 
@@ -3136,7 +3165,7 @@ main section:not(.hero){
     </div>
 
 
-    <div class="series-intro rv">
+    <div class="series-intro rv" id="vstrecha" style="scroll-margin-top:80px">
       <span class="case-kicker">05 / AI-сериал · 10 серий</span>
       <h3 class="tt">Сериал <span class="it">«Встреча»</span></h3>
       <p>Десять серий с едиными персонажами, атмосферой и развитием сюжета от эпизода к эпизоду.</p>
@@ -3250,7 +3279,7 @@ main section:not(.hero){
       </button>
     </div>
 
-    <div class="series-intro rv">
+    <div class="series-intro rv" id="gta" style="scroll-margin-top:80px">
       <span class="case-kicker">09 / realism · GTA style</span>
       <h3 class="tt">Реализм <span class="it">в стиле GTA</span></h3>
       <p>Сюжетный AI-ролик и серия из 11 кадров в единой игровой эстетике и освещении.</p>
@@ -3554,15 +3583,15 @@ main section:not(.hero){
   if(!tc || !railname || !rail || !document.getElementById('ticks')) return;
 
   const sections=[
-    {sel:'.hero',          time:'00:01', name:'ОТКРЫТИЕ'},
-    {sel:'#works',         time:'00:06', name:'РЕКЛАМА'},
-    {sel:'#animation',     time:'00:12', name:'МУЛЬТИКИ'},
-    {sel:'#realism',       time:'00:18', name:'РЕАЛИЗМ'},
-    {sel:'#photo',         time:'00:24', name:'ФОТО'},
-    {sel:'#before-after',  time:'00:29', name:'ДО / ПОСЛЕ'},
-    {sel:'#process',       time:'00:34', name:'ПРОЦЕСС'},
-    {sel:'#prices',        time:'00:39', name:'ЦЕНЫ'},
-    {sel:'#apply',         time:'00:45', name:'КОНТАКТ'}
+    {sel:'.hero',          hash:'#top',       time:'00:01', name:'ОТКРЫТИЕ'},
+    {sel:'#works',         hash:'#works',     time:'00:06', name:'РЕКЛАМА'},
+    {sel:'#animation',     hash:'#animation', time:'00:12', name:'МУЛЬТИКИ'},
+    {sel:'#vstrecha',      hash:'#vstrecha',  time:'00:18', name:'СЕРИАЛ'},
+    {sel:'#realism',       hash:'#realism',   time:'00:24', name:'РЕАЛИЗМ'},
+    {sel:'#gta',           hash:'#gta',       time:'00:30', name:'GTA'},
+    {sel:'#lipsync',       hash:'#lipsync',   time:'00:36', name:'ЛИПСИНГ'},
+    {sel:'#process',       hash:'#process',   time:'00:42', name:'ПРОЦЕСС'},
+    {sel:'#apply',         hash:'#apply',     time:'00:48', name:'КОНТАКТ'}
   ].map(x=>({...x, el:document.querySelector(x.sel)})).filter(x=>x.el);
 
   const ticksBox=document.getElementById('ticks');
@@ -3570,8 +3599,13 @@ main section:not(.hero){
   sections.forEach((sec,i)=>{
     const t=document.createElement('i');
     t.tabIndex=0; t.setAttribute('role','button'); t.setAttribute('aria-label',sec.name);
-    const go=()=>{ const y=sec.el.getBoundingClientRect().top+scrollY-70;
-      scrollTo({top:Math.max(0,y),behavior:'smooth'}); };
+    t.setAttribute('data-label',sec.name);
+    const go=()=>{
+      if(window.__pfResetFilter) window.__pfResetFilter();
+      if(history.replaceState) history.replaceState(null,'',sec.hash);
+      const y=sec.el.getBoundingClientRect().top+scrollY-70;
+      scrollTo({top:Math.max(0,y),behavior:'smooth'});
+    };
     t.addEventListener('click',go);
     t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} });
     ticksBox.appendChild(t);
@@ -3599,11 +3633,14 @@ main section:not(.hero){
     const probe=innerHeight*0.44;
     let next=0;
     sections.forEach((s,i)=>{
+      const g=s.el.closest('[data-vgroup]');
+      if(g && g.classList.contains('is-hidden-group')) return;
       const r=s.el.getBoundingClientRect();
       if(r.top<=probe) next=i;
     });
     paint(next);
   }
+  window.__railUpdate=update;
 
   let raf=0;
   addEventListener('scroll',()=>{
@@ -3793,15 +3830,19 @@ main section:not(.hero){
     });
   }
 
+  window.__pfResetFilter = function(){ applyPortfolioFilter("all"); };
+
   filterBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
       applyPortfolioFilter(btn.dataset.filter || "all");
+      if(window.__railUpdate) window.__railUpdate();
     });
   });
 
-  document.querySelectorAll('a[href="#works"], a[href="#video"], a[href="#animation"], a[href="#realism"], a[href="#photo"]').forEach(function(link){
+  document.querySelectorAll('a[href="#works"], a[href="#video"], a[href="#animation"], a[href="#vstrecha"], a[href="#realism"], a[href="#gta"], a[href="#lipsync"], a[href="#process"], a[href="#apply"]').forEach(function(link){
     link.addEventListener("click", function(){
       applyPortfolioFilter("all");
+      if(window.__railUpdate) window.__railUpdate();
     });
   });
 
