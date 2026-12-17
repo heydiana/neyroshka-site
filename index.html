@@ -2937,7 +2937,12 @@ main section:not(.hero){
 }
 #works{padding-top:28px!important}
 #apply{padding-bottom:72px!important}
-[data-vgroup="anim"]{padding-top:64px!important}
+[data-vgroup="ads"],[data-vgroup="anim"]{padding-top:64px!important}
+[data-vgroup="real"]{padding-top:8px!important}
+#realism .pd-card.is-featured{
+  border-color:rgba(226,52,42,.38);
+  box-shadow:0 28px 64px -12px rgba(0,0,0,.85),0 12px 32px -8px rgba(226,52,42,.18),inset 0 1px 0 rgba(255,255,255,.1);
+}
 .cinema-case{
   padding-top:0!important;
   padding-bottom:0!important;
@@ -3036,9 +3041,9 @@ main section:not(.hero){
 <header id="hdr">
 <a class="logo" href="#top">Neyroshka<b>.</b></a>
 <nav>
-<a href="#works">Реклама</a>
-<a href="#animation">Мультики</a>
 <a href="#realism">Реализм</a>
+<a href="#ads">Реклама</a>
+<a href="#animation">Мультики</a>
 <a href="#lipsync">Липсинг</a>
 <a href="#process">Процесс</a>
 <a href="#apply">Контакт</a>
@@ -3050,9 +3055,9 @@ main section:not(.hero){
 </header>
 
 <div class="mnav" id="mnav" aria-hidden="true">
-  <a href="#works">Реклама</a>
-  <a href="#animation">Мультики</a>
   <a href="#realism">Реализм</a>
+  <a href="#ads">Реклама</a>
+  <a href="#animation">Мультики</a>
   <a href="#lipsync">Липсинг</a>
   <a href="#process">Процесс</a>
   <a href="#apply">Контакт</a>
@@ -3086,15 +3091,127 @@ main section:not(.hero){
   <div class="shell">
     <div class="pf-filters rv" role="tablist" aria-label="Фильтр портфолио">
       <button class="pf-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">Все работы</button>
+      <button class="pf-btn" type="button" data-filter="real" role="tab" aria-selected="false">Реализм</button>
       <button class="pf-btn" type="button" data-filter="ads" role="tab" aria-selected="false">Реклама</button>
       <button class="pf-btn" type="button" data-filter="anim" role="tab" aria-selected="false">Анимация</button>
-      <button class="pf-btn" type="button" data-filter="real" role="tab" aria-selected="false">Реализм</button>
       <button class="pf-btn" type="button" data-filter="lipsync" role="tab" aria-selected="false">Липсинг</button>
       <button class="pf-btn" type="button" data-filter="vertical" role="tab" aria-selected="false">Reels · 9:16</button>
     </div>
     <div id="pf-vertical-grid" class="uc-grid pf-vertical-grid" hidden aria-label="Вертикальные видео 9:16"></div>
 
-<div data-vgroup="ads">
+<div id="realism" data-vgroup="real" style="scroll-margin-top:80px">
+    <div class="uni-head rv">
+      <span class="case-kicker">Реализм</span>
+      <h2 class="tt">Реалистичные <span class="it">AI-сцены</span></h2>
+      <p>Живые эмоции, свет и постановка уровня кино — без студии, актёров и съёмочной группы.</p>
+    </div>
+    <div class="uc-grid rv">
+      <button class="pd-card is-featured video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.mp4" data-title="Санта для плохих девочек" aria-label="Открыть: Санта для плохих девочек">
+        <img loading="lazy" decoding="async" width="1920" height="1080" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.jpg" alt="Кадр из AI-видео «Санта для плохих девочек»">
+        <span class="vid-dur" aria-hidden="true">0:21</span>
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">01 / featured · realism</span>
+          <span class="pd-title">Санта для плохих девочек</span>
+          <span class="pd-note">Дерзкий ролик с харизматичным героем, киношным светом и праздничной атмосферой.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+      <button class="pd-card is-wide video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788125097/2_knr9ai.mp4" data-title="Cinematic-сцена" aria-label="Открыть: Cinematic-сцена">
+        <img loading="lazy" decoding="async" width="1280" height="720" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_6/v1788125097/2_knr9ai.jpg" alt="Кадр из реалистичной cinematic-сцены" style="aspect-ratio:1280/720">
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">02 / realism / cinematic</span>
+          <span class="pd-title">Cinematic-сцена</span>
+          <span class="pd-note">Кинематографичная сцена с персонажем и окружением.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+      <button class="pd-card is-wide video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1787138027/%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_y4h7cr.mp4" data-title="Реалистичное видео" aria-label="Открыть: Реалистичное видео">
+        <img loading="lazy" decoding="async" width="1920" height="1080" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_0/v1787138027/%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_y4h7cr.jpg" alt="Кадр из реалистичного AI-видео" style="aspect-ratio:1920/1080">
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">03 / realism / video</span>
+          <span class="pd-title">Реалистичное видео</span>
+          <span class="pd-note">Человек, свет и окружение как цельная съёмка.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+      <button class="pd-card is-tall video-open" type="button" data-ratio="9:16" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1787837836/%D1%84%D0%BE%D1%82%D0%BE%D1%81%D1%81%D0%B5%D1%82_%D1%81%D1%82%D1%80%D0%B5%D0%B9_%D0%BA%D0%B8%D0%B4%D1%81_jqrdoj.mp4" data-title="Фотосет в движении — вертикальный ролик" aria-label="Открыть вертикальный ролик">
+        <img loading="lazy" decoding="async" width="1080" height="1920" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1787837836/%D1%84%D0%BE%D1%82%D0%BE%D1%81%D1%81%D0%B5%D1%82_%D1%81%D1%82%D1%80%D0%B5%D0%B9_%D0%BA%D0%B8%D0%B4%D1%81_jqrdoj.jpg" alt="Кадр из вертикального реалистичного AI-ролика">
+        <span class="vid-dur" aria-hidden="true">0:28</span>
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">04 / realism / vertical</span>
+          <span class="pd-title">Фотосет в движении</span>
+          <span class="pd-note">Вертикальный ролик — образ и свет держатся всю сцену.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+      <button class="pd-card is-wide video-open" type="button" data-video="videos/ulybaysya.mp4" data-title="Улыбайся — сюжетное реалистичное AI-видео" aria-label="Открыть: Улыбайся">
+        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/ulybaysya-cover.jpg" alt="Кадр из реалистичного AI-видео «Улыбайся»">
+        <span class="vid-dur" aria-hidden="true">1:05</span>
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">05 / realism / story</span>
+          <span class="pd-title">Улыбайся</span>
+          <span class="pd-note">Сюжетное реалистичное видео, живые эмоции и атмосфера.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="series-intro rv" id="gta" style="scroll-margin-top:80px">
+      <span class="case-kicker">06 / realism · GTA style</span>
+      <h3 class="tt">Реализм <span class="it">в стиле GTA</span></h3>
+      <p>Сюжетный AI-ролик и серия из 11 кадров в единой игровой эстетике и освещении.</p>
+    </div>
+
+    <div class="gta-hero rv">
+      <button class="pd-card is-wide video-open" type="button"
+              data-video="videos/gta.mp4"
+              data-title="Реализм в стиле GTA"
+              aria-label="Открыть видео «Реализм в стиле GTA»">
+        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/gta-cover.jpg" alt="Кадр из AI-видео в стиле GTA">
+        <span class="vid-dur" aria-hidden="true">1:07</span>
+        <span class="pd-shade"></span>
+        <span class="pd-copy">
+          <span class="pd-kicker">06 / realism · 16:9</span>
+          <span class="pd-title">Реализм в стиле GTA</span>
+          <span class="pd-note">Полная версия ролика: атмосфера, свет и единый мир.</span>
+          <span class="pd-link">Смотреть →</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="campaign-story rv">
+      <div class="strip-head">
+        <span class="strip-label">Кадры проекта · 11 фото</span>
+        <div class="strip-nav">
+          <button class="strip-btn" type="button" data-strip-target="gtaCarousel" data-strip-dir="-1" aria-label="Прокрутить кадры влево">‹</button>
+          <button class="strip-btn" type="button" data-strip-target="gtaCarousel" data-strip-dir="1" aria-label="Прокрутить кадры вправо">›</button>
+        </div>
+      </div>
+      <div class="gta-carousel" id="gtaCarousel" aria-label="Кадры проекта в стиле GTA"
+           data-gallery-cap="REALISM / GTA STYLE"
+           data-gallery-title="Реализм в стиле GTA"
+           data-gallery="[&quot;images/gta/1.jpg&quot;,&quot;images/gta/2.jpg&quot;,&quot;images/gta/3.jpg&quot;,&quot;images/gta/4.jpg&quot;,&quot;images/gta/5.jpg&quot;,&quot;images/gta/6.jpg&quot;,&quot;images/gta/7.jpg&quot;,&quot;images/gta/8.jpg&quot;,&quot;images/gta/9.jpg&quot;,&quot;images/gta/10.jpg&quot;,&quot;images/gta/11.jpg&quot;]">
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="0"><img loading="lazy" decoding="async" src="images/gta/1.jpg" alt="Кадр проекта GTA 01"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">01 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="1"><img loading="lazy" decoding="async" src="images/gta/2.jpg" alt="Кадр проекта GTA 02"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">02 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="2"><img loading="lazy" decoding="async" src="images/gta/3.jpg" alt="Кадр проекта GTA 03"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">03 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="3"><img loading="lazy" decoding="async" src="images/gta/4.jpg" alt="Кадр проекта GTA 04"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">04 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="4"><img loading="lazy" decoding="async" src="images/gta/5.jpg" alt="Кадр проекта GTA 05"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">05 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="5"><img loading="lazy" decoding="async" src="images/gta/6.jpg" alt="Кадр проекта GTA 06"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">06 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="6"><img loading="lazy" decoding="async" src="images/gta/7.jpg" alt="Кадр проекта GTA 07"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">07 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="7"><img loading="lazy" decoding="async" src="images/gta/8.jpg" alt="Кадр проекта GTA 08"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">08 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="8"><img loading="lazy" decoding="async" src="images/gta/9.jpg" alt="Кадр проекта GTA 09"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">09 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="9"><img loading="lazy" decoding="async" src="images/gta/10.jpg" alt="Кадр проекта GTA 10"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">10 / 11</span></span></figure>
+        <figure class="pd-card is-photo img-open" tabindex="0" data-index="10"><img loading="lazy" decoding="async" src="images/gta/11.jpg" alt="Кадр проекта GTA 11"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">11 / 11</span></span></figure>
+      </div>
+    </div>
+</div>
+
+<div id="ads" data-vgroup="ads" style="scroll-margin-top:80px">
     <article class="cinema-case rv">
       <div class="case-sep"><span>Fashion / lingerie campaign</span></div>
 
@@ -3255,120 +3372,6 @@ main section:not(.hero){
       </div>
     </div>
 </div>
-  </section>
-
-
-<section id="realism" data-vgroup="real">
-  <div class="shell">
-    <div class="uni-head rv">
-      <span class="case-kicker">Реализм</span>
-      <h2 class="tt">Реалистичные <span class="it">AI-видео</span></h2>
-      <p>Сцены с людьми, образами и локациями без съёмочной команды — cinematic, fashion, короткая история.</p>
-    </div>
-    <div class="uc-grid rv">
-      <button class="pd-card is-wide video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788125097/2_knr9ai.mp4" data-title="Cinematic-сцена" aria-label="Открыть: Cinematic-сцена">
-        <img loading="lazy" decoding="async" width="1280" height="720" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_6/v1788125097/2_knr9ai.jpg" alt="Кадр из реалистичной cinematic-сцены" style="aspect-ratio:1280/720">
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">05 / realism / cinematic</span>
-          <span class="pd-title">Cinematic-сцена</span>
-          <span class="pd-note">Кинематографичная сцена с персонажем и окружением.</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-<button class="pd-card is-wide video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1787138027/%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_y4h7cr.mp4" data-title="Реалистичное видео" aria-label="Открыть: Реалистичное видео">
-        <img loading="lazy" decoding="async" width="1920" height="1080" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_0/v1787138027/%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_y4h7cr.jpg" alt="Кадр из реалистичного AI-видео" style="aspect-ratio:1920/1080">
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">06 / realism / video</span>
-          <span class="pd-title">Реалистичное видео</span>
-          <span class="pd-note">Человек, свет и окружение как цельная съёмка.</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-<button class="pd-card is-tall video-open" type="button" data-ratio="9:16" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1787837836/%D1%84%D0%BE%D1%82%D0%BE%D1%81%D1%81%D0%B5%D1%82_%D1%81%D1%82%D1%80%D0%B5%D0%B9_%D0%BA%D0%B8%D0%B4%D1%81_jqrdoj.mp4" data-title="Фотосет в движении — вертикальный ролик" aria-label="Открыть вертикальный ролик">
-        <img loading="lazy" decoding="async" width="1080" height="1920" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1787837836/%D1%84%D0%BE%D1%82%D0%BE%D1%81%D1%81%D0%B5%D1%82_%D1%81%D1%82%D1%80%D0%B5%D0%B9_%D0%BA%D0%B8%D0%B4%D1%81_jqrdoj.jpg" alt="Кадр из вертикального реалистичного AI-ролика">
-        <span class="vid-dur" aria-hidden="true">0:28</span>
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">07 / realism / vertical</span>
-          <span class="pd-title">Фотосет в движении</span>
-          <span class="pd-note">Вертикальный ролик — образ и свет держатся всю сцену.</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-<button class="pd-card is-wide video-open" type="button" data-video="videos/ulybaysya.mp4" data-title="Улыбайся — сюжетное реалистичное AI-видео" aria-label="Открыть: Улыбайся">
-        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/ulybaysya-cover.jpg" alt="Кадр из реалистичного AI-видео «Улыбайся»">
-        <span class="vid-dur" aria-hidden="true">1:05</span>
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">08 / realism / story</span>
-          <span class="pd-title">Улыбайся</span>
-          <span class="pd-note">Сюжетное реалистичное видео, живые эмоции и атмосфера.</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-      <button class="pd-card is-featured video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.mp4" data-title="Санта для плохих девочек" aria-label="Открыть: Санта для плохих девочек">
-        <img loading="lazy" decoding="async" width="1920" height="1080" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.jpg" alt="Кадр из AI-видео «Санта для плохих девочек»">
-        <span class="vid-dur" aria-hidden="true">0:21</span>
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">09 / realism / character</span>
-          <span class="pd-title">Санта для плохих девочек</span>
-          <span class="pd-note">Атмосферный ролик с харизматичным персонажем и праздничным настроением.</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-    </div>
-
-    <div class="series-intro rv" id="gta" style="scroll-margin-top:80px">
-      <span class="case-kicker">09 / realism · GTA style</span>
-      <h3 class="tt">Реализм <span class="it">в стиле GTA</span></h3>
-      <p>Сюжетный AI-ролик и серия из 11 кадров в единой игровой эстетике и освещении.</p>
-    </div>
-
-    <div class="gta-hero rv">
-      <button class="pd-card is-wide video-open" type="button"
-              data-video="videos/gta.mp4"
-              data-title="Реализм в стиле GTA"
-              aria-label="Открыть видео «Реализм в стиле GTA»">
-        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/gta-cover.jpg" alt="Кадр из AI-видео в стиле GTA">
-        <span class="vid-dur" aria-hidden="true">1:07</span>
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">09 / realism · 16:9</span>
-          <span class="pd-title">Реализм в стиле GTA</span>
-          <span class="pd-note">Полная версия ролика: атмосфера, свет и единый мир.</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-    </div>
-
-    <div class="campaign-story rv">
-      <div class="strip-head">
-        <span class="strip-label">Кадры проекта · 11 фото</span>
-        <div class="strip-nav">
-          <button class="strip-btn" type="button" data-strip-target="gtaCarousel" data-strip-dir="-1" aria-label="Прокрутить кадры влево">‹</button>
-          <button class="strip-btn" type="button" data-strip-target="gtaCarousel" data-strip-dir="1" aria-label="Прокрутить кадры вправо">›</button>
-        </div>
-      </div>
-      <div class="gta-carousel" id="gtaCarousel" aria-label="Кадры проекта в стиле GTA"
-           data-gallery-cap="REALISM / GTA STYLE"
-           data-gallery-title="Реализм в стиле GTA"
-           data-gallery="[&quot;images/gta/1.jpg&quot;,&quot;images/gta/2.jpg&quot;,&quot;images/gta/3.jpg&quot;,&quot;images/gta/4.jpg&quot;,&quot;images/gta/5.jpg&quot;,&quot;images/gta/6.jpg&quot;,&quot;images/gta/7.jpg&quot;,&quot;images/gta/8.jpg&quot;,&quot;images/gta/9.jpg&quot;,&quot;images/gta/10.jpg&quot;,&quot;images/gta/11.jpg&quot;]">
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="0"><img loading="lazy" decoding="async" src="images/gta/1.jpg" alt="Кадр проекта GTA 01"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">01 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="1"><img loading="lazy" decoding="async" src="images/gta/2.jpg" alt="Кадр проекта GTA 02"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">02 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="2"><img loading="lazy" decoding="async" src="images/gta/3.jpg" alt="Кадр проекта GTA 03"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">03 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="3"><img loading="lazy" decoding="async" src="images/gta/4.jpg" alt="Кадр проекта GTA 04"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">04 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="4"><img loading="lazy" decoding="async" src="images/gta/5.jpg" alt="Кадр проекта GTA 05"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">05 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="5"><img loading="lazy" decoding="async" src="images/gta/6.jpg" alt="Кадр проекта GTA 06"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">06 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="6"><img loading="lazy" decoding="async" src="images/gta/7.jpg" alt="Кадр проекта GTA 07"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">07 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="7"><img loading="lazy" decoding="async" src="images/gta/8.jpg" alt="Кадр проекта GTA 08"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">08 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="8"><img loading="lazy" decoding="async" src="images/gta/9.jpg" alt="Кадр проекта GTA 09"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">09 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="9"><img loading="lazy" decoding="async" src="images/gta/10.jpg" alt="Кадр проекта GTA 10"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">10 / 11</span></span></figure>
-        <figure class="pd-card is-photo img-open" tabindex="0" data-index="10"><img loading="lazy" decoding="async" src="images/gta/11.jpg" alt="Кадр проекта GTA 11"><span class="pd-shade"></span><span class="pd-copy"><span class="pd-kicker">11 / 11</span></span></figure>
-      </div>
-    </div>
   </section>
 
 
@@ -3626,11 +3629,11 @@ main section:not(.hero){
 
   const sections=[
     {sel:'.hero',          hash:'',           time:'00:01', name:'ОТКРЫТИЕ'},
-    {sel:'#works',         hash:'#works',     time:'00:06', name:'РЕКЛАМА'},
-    {sel:'#animation',     hash:'#animation', time:'00:12', name:'МУЛЬТИКИ'},
-    {sel:'#vstrecha',      hash:'#vstrecha',  time:'00:18', name:'СЕРИАЛ'},
-    {sel:'#realism',       hash:'#realism',   time:'00:24', name:'РЕАЛИЗМ'},
-    {sel:'#gta',           hash:'#gta',       time:'00:30', name:'GTA'},
+    {sel:'#realism',       hash:'#realism',   time:'00:06', name:'РЕАЛИЗМ'},
+    {sel:'#gta',           hash:'#gta',       time:'00:12', name:'GTA'},
+    {sel:'#ads',           hash:'#ads',       time:'00:18', name:'РЕКЛАМА'},
+    {sel:'#animation',     hash:'#animation', time:'00:24', name:'МУЛЬТИКИ'},
+    {sel:'#vstrecha',      hash:'#vstrecha',  time:'00:30', name:'СЕРИАЛ'},
     {sel:'#lipsync',       hash:'#lipsync',   time:'00:36', name:'ЛИПСИНГ'},
     {sel:'#process',       hash:'#process',   time:'00:42', name:'ПРОЦЕСС'},
     {sel:'#apply',         hash:'#apply',     time:'00:48', name:'КОНТАКТ'}
@@ -3928,7 +3931,7 @@ main section:not(.hero){
     });
   });
 
-  document.querySelectorAll('a[href="#works"], a[href="#video"], a[href="#animation"], a[href="#vstrecha"], a[href="#realism"], a[href="#gta"], a[href="#lipsync"], a[href="#process"], a[href="#apply"]').forEach(function(link){
+  document.querySelectorAll('a[href="#works"], a[href="#ads"], a[href="#video"], a[href="#animation"], a[href="#vstrecha"], a[href="#realism"], a[href="#gta"], a[href="#lipsync"], a[href="#process"], a[href="#apply"]').forEach(function(link){
     link.addEventListener("click", function(){
       applyPortfolioFilter("all");
       if(window.__railUpdate) window.__railUpdate();
