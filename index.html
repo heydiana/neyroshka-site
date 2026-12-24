@@ -2546,27 +2546,26 @@ body.mnav-lock{overflow:hidden}
   margin-right:auto;
 }
 .uc-grid.anim-films{
-  grid-template-columns:repeat(3,minmax(0,320px));
-  max-width:1020px;
+  grid-template-columns:repeat(2,minmax(0,480px));
+  max-width:990px;
   justify-content:center;
   margin-left:auto;
   margin-right:auto;
 }
 .uc-grid.anim-films .pd-card.is-wide{
   grid-column:auto;
-  aspect-ratio:4/3;
-  min-height:255px;
+  aspect-ratio:16/9;
 }
 .uc-grid.anim-films .pd-copy{
-  gap:6px;
-  padding:0 18px 18px;
+  gap:8px;
+  padding:0 clamp(18px,2vw,26px) clamp(20px,2.2vw,28px);
 }
 .uc-grid.anim-films .pd-title{
-  font-size:clamp(20px,1.8vw,24px);
+  font-size:clamp(22px,2.1vw,30px);
 }
 .uc-grid.anim-films .pd-note{
-  font-size:12.5px;
-  line-height:1.45;
+  font-size:13.5px;
+  line-height:1.55;
 }
 .uc-grid.anim-films .pd-link{
   margin-top:4px;
@@ -3268,13 +3267,14 @@ main section:not(.hero){
     </div>
 
     <div class="uc-grid rv">
-      <button class="pd-card is-wide video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788125097/2_knr9ai.mp4" data-title="Cinematic-сцена" aria-label="Открыть: Cinematic-сцена">
-        <img loading="lazy" decoding="async" width="1280" height="720" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_6/v1788125097/2_knr9ai.jpg" alt="Кадр из реалистичной cinematic-сцены" style="aspect-ratio:1280/720">
+      <button class="pd-card is-wide video-open" type="button" data-video="videos/rusalochka.mp4" data-title="Русалочка — короткометражное AI-видео" aria-label="Открыть видео «Русалочка»">
+        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/rusalochka-cover.jpg" alt="Кадр из видео «Русалочка»">
+        <span class="vid-dur" aria-hidden="true">1:20</span>
         <span class="pd-shade"></span>
         <span class="pd-copy">
-          <span class="pd-kicker">02 / realism / cinematic</span>
-          <span class="pd-title">Cinematic-сцена</span>
-          <span class="pd-note">Кинематографичная сцена с персонажем и окружением.</span>
+          <span class="pd-kicker">02 / realism / short film</span>
+          <span class="pd-title">Русалочка</span>
+          <span class="pd-note">Атмосферная короткометражная история и цельный визуальный мир.</span>
           <span class="pd-link">Смотреть →</span>
         </span>
       </button>
@@ -3436,17 +3436,6 @@ main section:not(.hero){
           <span class="pd-kicker">03 / animation / short film</span>
           <span class="pd-title">Аид и Персефона</span>
           <span class="pd-note">Короткометражный мультфильм с полноценной историей и собственной визуальной стилистикой.</span>
-          <span class="pd-link">Смотреть →</span>
-        </span>
-      </button>
-      <button class="pd-card is-wide video-open" type="button" data-video="videos/rusalochka.mp4" data-title="Русалочка — короткометражное AI-видео" aria-label="Открыть видео «Русалочка»">
-        <img loading="lazy" decoding="async" width="1920" height="1080" src="videos/rusalochka-cover.jpg" alt="Кадр из видео «Русалочка»">
-        <span class="vid-dur" aria-hidden="true">1:20</span>
-        <span class="pd-shade"></span>
-        <span class="pd-copy">
-          <span class="pd-kicker">04 / animation / short film</span>
-          <span class="pd-title">Русалочка</span>
-          <span class="pd-note">Атмосферная короткометражная история и цельный визуальный мир.</span>
           <span class="pd-link">Смотреть →</span>
         </span>
       </button>
