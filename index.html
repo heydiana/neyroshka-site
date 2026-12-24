@@ -2943,6 +2943,107 @@ main section:not(.hero){
   border-color:rgba(226,52,42,.38);
   box-shadow:0 28px 64px -12px rgba(0,0,0,.85),0 12px 32px -8px rgba(226,52,42,.18),inset 0 1px 0 rgba(255,255,255,.1);
 }
+
+/* ===== Интерактивная витрина «Санта для плохих девочек» (7 серий) ===== */
+.santa-showcase{
+  max-width:990px;
+  margin:0 auto 32px;
+}
+.santa-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:18px;
+  overflow:hidden;
+  background:#06080c;
+  border:1px solid rgba(226,52,42,.38);
+  box-shadow:0 28px 64px -12px rgba(0,0,0,.85),0 12px 32px -8px rgba(226,52,42,.18),inset 0 1px 0 rgba(255,255,255,.1);
+  cursor:pointer;
+}
+.santa-stage > img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  filter:saturate(.92) brightness(.84);
+  transition:transform 1s var(--ease),filter .4s var(--ease);
+}
+.santa-stage:hover > img{transform:scale(1.025);filter:saturate(1) brightness(.92)}
+.santa-stage video{
+  position:absolute;inset:0;z-index:5;
+  width:100%;height:100%;
+  object-fit:contain;
+  background:#000;
+  display:none;
+}
+.santa-stage.is-playing{cursor:default}
+.santa-stage.is-playing video{display:block}
+.santa-stage.is-playing > img,
+.santa-stage.is-playing .pd-shade,
+.santa-stage.is-playing .pd-copy,
+.santa-stage.is-playing .vid-dur{display:none}
+.santa-stage:hover .pd-link{background:var(--red);border-color:var(--red);color:var(--paper)}
+
+.santa-strip-wrap{margin-top:18px}
+.santa-strip-wrap .strip-head{max-width:none;margin-bottom:12px}
+.santa-strip{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  padding:8px 2px 10px;
+}
+.santa-strip::-webkit-scrollbar{display:none}
+.santa-ep{
+  position:relative;
+  flex:0 0 210px;
+  aspect-ratio:16/9;
+  padding:0;
+  border-radius:12px;
+  overflow:hidden;
+  background:#090b10;
+  border:1px solid rgba(242,245,249,.12);
+  box-shadow:0 16px 36px -10px rgba(0,0,0,.75);
+  color:inherit;
+  cursor:pointer;
+  scroll-snap-align:start;
+  transition:transform .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease);
+}
+.santa-ep:hover{
+  transform:translateY(-3px);
+  border-color:rgba(242,245,249,.45);
+}
+.santa-ep.is-active{
+  border-color:var(--red);
+  box-shadow:0 18px 40px -10px rgba(226,52,42,.45),0 0 0 1px var(--red);
+}
+.santa-ep img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(.78);
+  transition:transform .6s var(--ease),filter .25s var(--ease);
+}
+.santa-ep:hover img,.santa-ep.is-active img{
+  transform:scale(1.04);
+  filter:brightness(.95);
+}
+.santa-ep::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(6,8,12,.1) 30%,rgba(6,8,12,.84) 100%);
+  pointer-events:none;
+}
+.santa-ep-lbl{
+  position:absolute;left:10px;bottom:8px;z-index:3;
+  font-family:"Anonymous Pro",monospace;
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--paper);
+}
+.santa-ep.is-active .santa-ep-lbl{color:var(--ice)}
+@media(max-width:660px){
+  .santa-ep{flex:0 0 168px}
+}
 .cinema-case{
   padding-top:0!important;
   padding-bottom:0!important;
@@ -3105,18 +3206,68 @@ main section:not(.hero){
       <h2 class="tt">Реалистичные <span class="it">AI-сцены</span></h2>
       <p>Живые эмоции, свет и постановка уровня кино — без студии, актёров и съёмочной группы.</p>
     </div>
-    <div class="uc-grid rv">
-      <button class="pd-card is-featured video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.mp4" data-title="Санта для плохих девочек" aria-label="Открыть: Санта для плохих девочек">
-        <img loading="lazy" decoding="async" width="1920" height="1080" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.jpg" alt="Кадр из AI-видео «Санта для плохих девочек»">
-        <span class="vid-dur" aria-hidden="true">0:21</span>
+    <div class="santa-showcase rv" id="santaShowcase">
+      <div class="santa-stage" id="santaStage" role="button" tabindex="0" aria-label="Смотреть: Санта для плохих девочек — Серия 1">
+        <img id="santaStageCover" loading="lazy" decoding="async" width="1920" height="1080" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.jpg" alt="Кадр из AI-видео «Санта для плохих девочек»">
+        <span class="vid-dur" id="santaStageDur" aria-hidden="true">0:21</span>
         <span class="pd-shade"></span>
         <span class="pd-copy">
-          <span class="pd-kicker">01 / featured · realism</span>
+          <span class="pd-kicker" id="santaStageKicker">01 / featured · Серия 1 из 7</span>
           <span class="pd-title">Санта для плохих девочек</span>
-          <span class="pd-note">Дерзкий ролик с харизматичным героем, киношным светом и праздничной атмосферой.</span>
-          <span class="pd-link">Смотреть →</span>
+          <span class="pd-note" id="santaStageNote">Дерзкий ролик с харизматичным героем, киношным светом и праздничной атмосферой.</span>
+          <span class="pd-link">Смотреть серию →</span>
         </span>
-      </button>
+        <video id="santaStageVideo" playsinline controls preload="none" src="https://res.cloudinary.com/on8gjsd6/video/upload/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.mp4"></video>
+      </div>
+
+      <div class="santa-strip-wrap">
+        <div class="strip-head">
+          <span class="strip-label">Серии 1–7 · выберите серию</span>
+          <div class="strip-nav">
+            <button class="strip-btn" type="button" data-strip-target="santaStrip" data-strip-dir="-1" aria-label="Предыдущие серии">‹</button>
+            <button class="strip-btn" type="button" data-strip-target="santaStrip" data-strip-dir="1" aria-label="Следующие серии">›</button>
+          </div>
+        </div>
+        <div class="santa-strip" id="santaStrip" aria-label="Серии с Дедом Морозом">
+          <button class="santa-ep is-active" type="button"
+                  data-ep="1"
+                  data-dur="0:21"
+                  data-cover="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.jpg"
+                  data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.mp4">
+            <img loading="lazy" decoding="async" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_3/v1797523895/%D0%A5%D0%BE%D1%82_%D0%B4%D0%B5%D0%B4_%D0%BC%D0%BE%D1%80%D0%BE%D0%B7_dkleio.jpg" alt="Санта — Серия 1">
+            <span class="ep-num">1</span>
+            <span class="ep-dur">0:21</span>
+            <span class="santa-ep-lbl">Серия 1</span>
+          </button>
+          <button class="santa-ep" type="button" data-ep="2" data-dur="0:22" data-cover="videos/santa/ep2.jpg" data-video="videos/santa/ep2.mp4">
+            <img loading="lazy" decoding="async" src="videos/santa/ep2.jpg" alt="Санта — Серия 2">
+            <span class="ep-num">2</span><span class="ep-dur">0:22</span><span class="santa-ep-lbl">Серия 2</span>
+          </button>
+          <button class="santa-ep" type="button" data-ep="3" data-dur="0:21" data-cover="videos/santa/ep3.jpg" data-video="videos/santa/ep3.mp4">
+            <img loading="lazy" decoding="async" src="videos/santa/ep3.jpg" alt="Санта — Серия 3">
+            <span class="ep-num">3</span><span class="ep-dur">0:21</span><span class="santa-ep-lbl">Серия 3</span>
+          </button>
+          <button class="santa-ep" type="button" data-ep="4" data-dur="0:32" data-cover="videos/santa/ep4.jpg" data-video="videos/santa/ep4.mp4">
+            <img loading="lazy" decoding="async" src="videos/santa/ep4.jpg" alt="Санта — Серия 4">
+            <span class="ep-num">4</span><span class="ep-dur">0:32</span><span class="santa-ep-lbl">Серия 4</span>
+          </button>
+          <button class="santa-ep" type="button" data-ep="5" data-dur="0:30" data-cover="videos/santa/ep5.jpg" data-video="videos/santa/ep5.mp4">
+            <img loading="lazy" decoding="async" src="videos/santa/ep5.jpg" alt="Санта — Серия 5">
+            <span class="ep-num">5</span><span class="ep-dur">0:30</span><span class="santa-ep-lbl">Серия 5</span>
+          </button>
+          <button class="santa-ep" type="button" data-ep="6" data-dur="0:26" data-cover="videos/santa/ep6.jpg" data-video="videos/santa/ep6.mp4">
+            <img loading="lazy" decoding="async" src="videos/santa/ep6.jpg" alt="Санта — Серия 6">
+            <span class="ep-num">6</span><span class="ep-dur">0:26</span><span class="santa-ep-lbl">Серия 6</span>
+          </button>
+          <button class="santa-ep" type="button" data-ep="7" data-dur="0:28" data-cover="videos/santa/ep7.jpg" data-video="videos/santa/ep7.mp4">
+            <img loading="lazy" decoding="async" src="videos/santa/ep7.jpg" alt="Санта — Серия 7">
+            <span class="ep-num">7</span><span class="ep-dur">0:28</span><span class="santa-ep-lbl">Серия 7</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="uc-grid rv">
       <button class="pd-card is-wide video-open" type="button" data-video="https://res.cloudinary.com/on8gjsd6/video/upload/v1788125097/2_knr9ai.mp4" data-title="Cinematic-сцена" aria-label="Открыть: Cinematic-сцена">
         <img loading="lazy" decoding="async" width="1280" height="720" src="https://res.cloudinary.com/on8gjsd6/video/upload/so_6/v1788125097/2_knr9ai.jpg" alt="Кадр из реалистичной cinematic-сцены" style="aspect-ratio:1280/720">
         <span class="pd-shade"></span>
@@ -4016,6 +4167,41 @@ main section:not(.hero){
       track.scrollBy({left:dir*460,behavior:'smooth'});
     });
   });
+
+  /* Переключатель серий «Санта для плохих девочек» в большом экране */
+  const sStage=document.getElementById('santaStage');
+  const sVideo=document.getElementById('santaStageVideo');
+  const sCover=document.getElementById('santaStageCover');
+  const sDur=document.getElementById('santaStageDur');
+  const sKicker=document.getElementById('santaStageKicker');
+  const sEps=document.querySelectorAll('#santaStrip .santa-ep');
+  if(sStage && sVideo && sEps.length){
+    function playStage(){
+      sStage.classList.add('is-playing');
+      sVideo.play().catch(function(){});
+    }
+    sStage.addEventListener('click',function(){
+      if(!sStage.classList.contains('is-playing')) playStage();
+    });
+    sStage.addEventListener('keydown',function(e){
+      if((e.key==='Enter'||e.key===' ')&&!sStage.classList.contains('is-playing')){e.preventDefault();playStage();}
+    });
+    sEps.forEach(function(btn){
+      btn.addEventListener('click',function(){
+        sEps.forEach(function(b){b.classList.remove('is-active');});
+        btn.classList.add('is-active');
+        if(sCover && btn.dataset.cover) sCover.src=btn.dataset.cover;
+        if(sDur && btn.dataset.dur) sDur.textContent=btn.dataset.dur;
+        if(sKicker && btn.dataset.ep) sKicker.textContent='01 / featured · Серия '+btn.dataset.ep+' из 7';
+        if(btn.dataset.video){
+          sVideo.pause();
+          sVideo.src=btn.dataset.video;
+          sVideo.load();
+          playStage();
+        }
+      });
+    });
+  }
   document.addEventListener('keydown',function(e){
     if(!m.classList.contains('open')) return;
     if(e.key==='Escape') close();
