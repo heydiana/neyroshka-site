@@ -28,10 +28,8 @@
 
 <link rel="icon" href="/favicon.ico">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Archivo:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
   --coal:#080A0F;--coal-2:#0D1119;--coal-3:#141A24;
@@ -3596,7 +3594,7 @@ main section:not(.hero){
 </main>
 
 <footer>
-  <div class="shell frow"><span class="logo" style="font-size:15px">Neyroshka<b>.</b></span><span class="sp"></span><span>AI video & photo</span><span>2026</span><a href="#privacy">Политика конфиденциальности</a></div>
+  <div class="shell frow"><span class="logo" style="font-size:15px">Neyroshka<b>.</b></span><span class="sp"></span><span>AI video & photo</span><span>2026</span></div>
 </footer>
 
 <script>
@@ -4303,89 +4301,5 @@ main section:not(.hero){
   addEventListener('resize',()=>{ if(innerWidth>860) close(); });
 })();
 </script>
-<dialog class="legal-dialog" id="privacy" aria-labelledby="privacy-title">
-  <button class="legal-close" type="button" aria-label="Закрыть">×</button>
-  <span class="tc">NEYROSHKA / документы</span>
-  <h2 id="privacy-title">Политика конфиденциальности</h2>
-  <p>Редакция от 9 сентября 2026 года. Сайт: neyroshka-ai.ru.</p>
-  <h3>1. Информация на сайте</h3>
-  <p>NEYROSHKA — сайт-портфолио с примерами AI-видео и фотографий. На сайте нет регистрации, личного кабинета, форм заявок, загрузки файлов или онлайн-оплаты. Сайт не запрашивает имя, телефон, email или фотографии посетителя.</p>
-  <h3>2. Аналитика и cookie</h3>
-  <p>На сайте используется Яндекс Метрика. Аналитика загружается только после вашего согласия в плашке на сайте. До согласия код Метрики не запускается. Выбор сохраняется в localStorage браузера, чтобы не спрашивать повторно при каждом открытии сайта.</p>
-  <h3>3. Техническая загрузка страниц</h3>
-  <p>Для показа страниц, шрифтов, изображений и видео браузер обращается к хостингу сайта, Google Fonts и Cloudinary. При сетевых запросах этим сервисам передаются технические сведения, в том числе IP-адрес и сведения о браузере; они могут обрабатываться по правилам соответствующих сервисов. Эти технические запросы выполняются независимо от выбора аналитики и необходимы для отображения сайта.</p>
-  <h3>4. Связь в Telegram</h3>
-  <p>Кнопки связи ведут в Telegram. Сам переход не отправляет сообщение от вашего имени. Если вы решите написать или передать материалы, это происходит в Telegram и регулируется также его условиями. Переписка и материалы заказа не собираются через формы этого сайта.</p>
-  <h3>5. Вопросы и изменения</h3>
-  <p>По вопросам работы сайта можно обратиться в <a href="https://t.me/neyroshka_ai" target="_blank" rel="noopener">Telegram @neyroshka_ai</a>. Если на сайте появятся формы или аналитика, информация об их работе будет отражена в новой редакции политики.</p>
-</dialog>
-<script>
-(() => {
-  const dialog=document.getElementById('privacy');
-  function sync(){
-    if(location.hash==='#privacy'&&!dialog.open)dialog.showModal();
-    else if(location.hash!=='#privacy'&&dialog.open)dialog.close();
-  }
-  dialog.querySelector('.legal-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{
-    if(location.hash==='#privacy')history.replaceState(null,'',location.pathname+location.search);
-  });
-  addEventListener('hashchange',sync);sync();
-})();
-</script>
-
-<style id="ny-metrica-consent-style">
-#nyMetricaConsent{position:fixed;left:16px;right:16px;bottom:16px;z-index:99998;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#0D1119;border:1px solid rgba(242,245,249,.16);border-radius:14px;padding:14px 18px;color:#d7dde6;box-shadow:0 18px 42px rgba(0,0,0,.5);font:400 13px/1.5 Arial,sans-serif}
-#nyMetricaConsent span{max-width:760px}
-#nyMetricaConsent a{color:#A8C6E8}
-#nyMetricaConsent .ny-consent-actions{display:flex;gap:8px;flex-wrap:wrap}
-#nyMetricaConsent button{border:1px solid rgba(168,198,232,.45);border-radius:999px;padding:9px 16px;cursor:pointer;font:600 12px/1.2 Arial,sans-serif}
-#nyMetricaConsent [data-consent="accept"]{background:#A8C6E8;color:#080A0F}
-#nyMetricaConsent [data-consent="reject"]{background:transparent;color:#F2F5F9}
-@media(max-width:640px){#nyMetricaConsent{left:10px;right:10px;bottom:10px;justify-content:flex-start;padding:12px 14px}#nyMetricaConsent .ny-consent-actions{width:100%}#nyMetricaConsent button{flex:1 1 auto}}
-</style>
-<script id="ny-metrica-consent">
-(function(){
-  var COUNTER_ID=111639709;
-  var KEY='ny-metrica-consent-v1';
-
-  function loadMetrica(){
-    if(window.__nyMetricaLoaded)return;
-    window.__nyMetricaLoaded=true;
-    (function(m,e,t,r,i,k,a){
-      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();
-      for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}
-      k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
-    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id='+COUNTER_ID,'ym');
-    ym(COUNTER_ID,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',accurateTrackBounce:true,trackLinks:true});
-  }
-
-  function readChoice(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
-  function saveChoice(value){try{localStorage.setItem(KEY,value)}catch(e){}}
-
-  function showConsent(){
-    if(document.getElementById('nyMetricaConsent'))return;
-    var box=document.createElement('div');
-    box.id='nyMetricaConsent';
-    box.setAttribute('role','dialog');
-    box.setAttribute('aria-label','Настройки аналитики');
-    box.innerHTML='<span>Сайт использует Яндекс Метрику для обезличенной аналитики. Метрика запустится только после вашего согласия. <a href="#privacy">Подробнее</a>.</span><div class="ny-consent-actions"><button type="button" data-consent="reject">Только необходимые</button><button type="button" data-consent="accept">Разрешить аналитику</button></div>';
-    document.body.appendChild(box);
-    box.querySelector('[data-consent="accept"]').addEventListener('click',function(){saveChoice('accepted');box.remove();loadMetrica();});
-    box.querySelector('[data-consent="reject"]').addEventListener('click',function(){saveChoice('rejected');box.remove();});
-  }
-
-  function init(){
-    var choice=readChoice();
-    if(choice==='accepted'){loadMetrica();return;}
-    if(choice==='rejected')return;
-    showConsent();
-  }
-
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
-
 </body>
 </html>
