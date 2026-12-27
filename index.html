@@ -3452,7 +3452,7 @@ main section:not(.hero){
     </div>
 
 
-    <div class="series-intro rv" id="vstrecha" style="scroll-margin-top:80px">
+    <div class="series-intro rv" id="po-sosedstvu" style="scroll-margin-top:80px">
       <span class="case-kicker">05 / AI-сериал · 10 серий</span>
       <h3 class="tt">Сериал <span class="it">«По соседству»</span></h3>
       <p>Десять серий с едиными персонажами, атмосферой и развитием сюжета от эпизода к эпизоду.</p>
@@ -3772,7 +3772,7 @@ main section:not(.hero){
     {sel:'#gta',           hash:'#gta',       time:'00:12', name:'GTA'},
     {sel:'#ads',           hash:'#ads',       time:'00:18', name:'РЕКЛАМА'},
     {sel:'#animation',     hash:'#animation', time:'00:24', name:'МУЛЬТИКИ'},
-    {sel:'#vstrecha',      hash:'#vstrecha',  time:'00:30', name:'СЕРИАЛ'},
+    {sel:'#po-sosedstvu',  hash:'#po-sosedstvu', time:'00:30', name:'СЕРИАЛ'},
     {sel:'#lipsync',       hash:'#lipsync',   time:'00:36', name:'ЛИПСИНГ'},
     {sel:'#process',       hash:'#process',   time:'00:42', name:'ПРОЦЕСС'},
     {sel:'#apply',         hash:'#apply',     time:'00:48', name:'КОНТАКТ'}
@@ -4031,6 +4031,10 @@ main section:not(.hero){
     });
   });
   if(location.hash === "#reels"){ applyPortfolioFilter("vertical"); }
+  if(location.hash === "#vstrecha"){
+    if(history.replaceState) history.replaceState(null, "", "#po-sosedstvu");
+    document.getElementById("po-sosedstvu")?.scrollIntoView();
+  }
 
   /* Клик по заголовку/плашке любого раздела ставит ссылку в адрес и копирует её */
   const toast = document.createElement("div");
@@ -4049,7 +4053,7 @@ main section:not(.hero){
   [
     {sel:"#works .case-sep span", hash:"#works"},
     {sel:"#animation + .uni-head .case-kicker", hash:"#animation"},
-    {sel:"#vstrecha .case-kicker", hash:"#vstrecha"},
+    {sel:"#po-sosedstvu .case-kicker", hash:"#po-sosedstvu"},
     {sel:"#realism .uni-head .case-kicker", hash:"#realism"},
     {sel:"#gta .case-kicker", hash:"#gta"},
     {sel:"#lipsync .uni-head .case-kicker", hash:"#lipsync"},
@@ -4070,7 +4074,7 @@ main section:not(.hero){
     });
   });
 
-  document.querySelectorAll('a[href="#works"], a[href="#ads"], a[href="#video"], a[href="#animation"], a[href="#vstrecha"], a[href="#realism"], a[href="#gta"], a[href="#lipsync"], a[href="#process"], a[href="#apply"]').forEach(function(link){
+  document.querySelectorAll('a[href="#works"], a[href="#ads"], a[href="#video"], a[href="#animation"], a[href="#po-sosedstvu"], a[href="#vstrecha"], a[href="#realism"], a[href="#gta"], a[href="#lipsync"], a[href="#process"], a[href="#apply"]').forEach(function(link){
     link.addEventListener("click", function(){
       applyPortfolioFilter("all");
       if(window.__railUpdate) window.__railUpdate();
